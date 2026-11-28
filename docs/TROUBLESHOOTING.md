@@ -49,8 +49,7 @@ never show as live, or the dashboard never loads.
 - **Windows Defender Firewall:** when the prompt appears, allow Kestrel Clipper on **private networks**.
 - **Third-party antivirus** (Avast, AVG, Norton, McAfee, Bitdefender): add an exception for
   `%LOCALAPPDATA%\Kestrel Clipper`.
-- The app only talks to the streaming sites, the AI provider you choose, and its own update check. It never
-  uploads your video anywhere.
+- Recording and editing are local. Streaming sites supply the source; cloud AI receives selected frames and transcripts; online voice services receive narration text. Licence/update services handle activation and updates. Publishing uploads clips to the delivery services and platforms you connect.
 
 ---
 

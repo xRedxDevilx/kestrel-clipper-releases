@@ -28,7 +28,7 @@ Everything the app does, in the order you'll meet it. If you just want to be run
 
 ## 1. What it actually does
 
-Kestrel Clipper runs on **your** PC. It is not a website and nothing is uploaded to us.
+Kestrel Clipper records and edits on **your** PC. Cloud AI sends selected frames and transcripts to your chosen provider; online narration sends text to its voice service. Publishing uploads clips to connected delivery services and platforms. Local AI is optional, with quality depending on the model and hardware.
 
 While a streamer you follow is live, it keeps a rolling recording of the last ten minutes. It watches two things
 at once: how hard chat is reacting, and — if you've given it an AI key — what is actually happening on screen.
@@ -159,49 +159,13 @@ them anywhere except that provider.
 > **These keys are money.** Anyone with your key can spend on your account. Don't paste one into Discord asking
 > for help, and if you ever do, revoke it from the provider's console immediately.
 
-### Set a spend limit before you set anything else
+### AI costs and choosing a model
 
-Every provider lets you cap what an API key can spend per month. **Do this first.** A misconfigured app that
-clips 400 moments a day on an expensive model is the only way this costs you real money, and a $20 cap turns
-that disaster into a quiet failure.
+Cloud AI is optional and billed separately by the provider; it is not included in the Kestrel subscription. There is no fixed monthly AI cost. Model pricing, the number of streams, watch frequency, candidate clips, transcript length and frame usage can all affect the bill. Check your provider's current pricing and actual usage dashboard rather than relying on an old per-stream estimate.
 
-- Anthropic: Console → Settings → Limits
-- OpenAI: Platform → Settings → Limits → monthly budget
+Review the provider's spending controls and alerts before enabling automatic analysis. Confirm whether a control actually stops requests; a budget alert may only notify you. Start with a short supervised session and check its usage before leaving several streams running.
 
-### What each moment actually costs
-
-A judged moment sends about **ten frames at 768px plus the transcript** — roughly 6,900 tokens in and 400 out.
-The numbers below are that arithmetic at list prices, checked November 2026. Prices move; the pricing pages are
-the truth.
-
-| Model | Per judged moment | 1 streamer, ~48/day | 5 streamers, ~240/day |
-| --- | --- | --- | --- |
-| **Claude Haiku 5.5** | $0.0009 | **~£1/month** | ~£5/month |
-| Claude Sonnet 5.5 | $0.018 | ~£20/month | ~£101/month |
-| Claude Opus 5.5 | $0.036 | ~£40/month | ~£202/month |
-| **GPT-6 Luna** | $0.0009 | **~£1/month** | ~£5/month |
-| GPT-6.1 Terra | $0.009 | ~£10/month | ~£51/month |
-| GPT-6.1 Sol | $0.018 | ~£20/month | ~£101/month |
-
-Two things follow from that table:
-
-- **The model is the whole bill.** Nothing else you change comes close. A cheap model on five streamers costs
-  less than an expensive one on half a streamer.
-- **Watch the right-hand column.** The cost scales with how many *moments* get judged, not how long you leave it
-  running. Five streamers is five times the bill.
-
-### Which model to actually pick
-
-**Start on Haiku 5.5 (or GPT-6 Luna).** Run it for a week. At around £1/month it costs less than being wrong
-about it, and for "did something happen here, and is it clear without context" it is close to the expensive
-models. Move up only if you look through **Review → AI skipped** and find good moments sitting in there.
-
-Move up to **Sonnet 5.5 / GPT-6.1 Sol** if your content needs reading rather than watching — podcasts,
-reactions, anything where the point is in what someone *said*. The cheap models miss sarcasm and the end of a
-long argument.
-
-**Opus 5.5 is not worth it here.** It's built for long reasoning; this job is one short judgement about 90
-seconds of footage. You are paying 40× Haiku for a verdict that is rarely different.
+Choose an available image-capable model supported by your provider. Compare its results on your own content, including **Review → AI skipped**, and change models if important moments are missed. Local AI avoids cloud visual-analysis charges, but may judge clips less reliably and requires suitable hardware. External publishing services may also charge separately.
 
 ### What the models can't do
 
@@ -699,8 +663,7 @@ once the folder passes its size limit (15 GB by default).
 
 Kestrel Clipper comes with a **7-day free trial, no card**.
 
-The clock starts at **your first clip**, not at install — a download that sits unopened for a month still gets its
-full week. A trial that never makes a clip expires 21 days after first run, so it can't sit open for ever.
+The clock starts with **the first processed clip**, including an AI-skipped candidate, rather than only your first exported video. If you never clip, trial access expires 21 days after the first trial check. The app shows the current trial status and expiry.
 
 The banner at the top of the dashboard always shows where you stand, with the subscribe link in it.
 
