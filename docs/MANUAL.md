@@ -1,14 +1,13 @@
 # Kestrel Clipper — the complete guide
 
-Everything the app does, in the order you'll meet it. If you just want to be running in ten minutes, use the
-[quick setup](SETUP.md) instead and come back here when you want to understand a setting.
+For the Windows app, updated for the 1.4.3 workflow. Start with the [setup guide](SETUP.md) if you have not made your first clip. Button availability depends on the clip state, selected provider and connected services.
 
-**Contents**
+## Contents
 
 1. [What it actually does](#1-what-it-actually-does)
-2. [Installing it (and the blue warning)](#2-installing-it-and-the-blue-warning)
+2. [Installing it](#2-installing-it)
 3. [The dashboard, page by page](#3-the-dashboard-page-by-page)
-4. [Setting up the AI](#4-setting-up-the-ai) — *which model, what it costs, what each one can't do*
+4. [Setting up the AI](#4-setting-up-the-ai)
 5. [Adding a streamer](#5-adding-a-streamer)
 6. [Letting it run: the auto clipper](#6-letting-it-run-the-auto-clipper)
 7. [Clip now: grabbing a moment yourself](#7-clip-now-grabbing-a-moment-yourself)
@@ -24,675 +23,276 @@ Everything the app does, in the order you'll meet it. If you just want to be run
 17. [Every setting, explained](#17-every-setting-explained)
 18. [Licence, trial and updates](#18-licence-trial-and-updates)
 
----
-
 ## 1. What it actually does
 
-Kestrel Clipper records and edits on **your** PC. Cloud AI sends selected frames and transcripts to your chosen provider; online narration sends text to its voice service. Publishing uploads clips to connected delivery services and platforms. Local AI is optional, with quality depending on the model and hardware.
+Kestrel records channels you select, detects candidate moments, analyses available context, and edits selected footage into shorts. You can also request a moment yourself, scan supported videos, collect silent supporting shots, and build narrated reels from reviewed drafts. It is intended for different stream subjects, not just one game.
 
-While a streamer you follow is live, it keeps a rolling recording of the last ten minutes. It watches two things
-at once: how hard chat is reacting, and — if you've given it an AI key — what is actually happening on screen.
-When something looks worth posting, it cuts a clip out of that buffer, edits it into a vertical short with
-captions, scores it out of 100, and drops it in **Review**.
+Detection and editing are not a guarantee of a good clip. Watch the result before sharing: captions, crop, context, game/topic labels and suggested copy can be wrong. Use footage you have permission to share and check campaign requirements.
 
-What it needs:
+Recording, transcription and editing run on your PC. Enabling cloud AI sends selected frames and transcripts to your provider. Online narration sends text to the selected voice service. Connected publishing uploads media. Local AI avoids cloud visual analysis but can produce less accurate results. Cloud AI and optional paid delivery services cost extra.
 
-| | |
-| --- | --- |
-| **Windows** | 10 or 11, 64-bit |
-| **Disk** | ~10 GB free. More if you follow several streamers at once |
-| **Internet** | It downloads the live stream in real time — roughly 3–6 GB per hour, per streamer |
-| **The PC awake** | It cannot record while the machine is asleep |
-| **An AI key** | Optional, but it is the difference between "chat got loud here" and "he rammed a police car into a canal". See [section 4](#4-setting-up-the-ai) |
+## 2. Installing it
 
-It does **not** need a graphics card, but it uses one if you have an NVIDIA card, and editing is several times
-faster with it.
+Download the Windows Setup .exe from the [latest official release](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest). Do not use the source ZIP as an installer. You need Windows 10/11, 64-bit, free disk space and internet access for streams and online services.
 
----
+Windows may show a reputation warning for a new installer. Check the official source and release details. Stop and contact support if Windows reports malware, the download source is unexpected, or the file looks wrong.
 
-## 2. Installing it (and the blue warning)
+The installer offers shortcuts and startup options. Starting with Windows is optional. An NVIDIA GPU can accelerate supported speech processing after installing the optional components; performance varies by hardware and task. Read the current download size in the app rather than assuming a fixed component size.
 
-Download **Kestrel.Clipper.Setup.exe** from the
-[releases page](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest). It's about 171 MB.
-
-### The blue "Windows protected your PC" box
-
-Windows shows this for any program it hasn't seen downloaded many thousands of times yet. **It is not a virus
-warning** and it does not mean anything was found in the file. The certificate that would quiet it costs several
-hundred pounds a year *and* still shows the warning until enough people have downloaded the file, so small
-independent apps all get it.
-
-1. Click the small **More info** link.
-2. The box grows and a **Run anyway** button appears. Click that.
-
-**Only do this for a file from the releases page linked above.** If you got the installer anywhere else, delete
-it. To check your copy is genuine, the release page lists an SHA-256 checksum — run this in PowerShell and the
-value should match exactly:
-
-```powershell
-Get-FileHash "$HOME\Downloads\Kestrel.Clipper.Setup.exe"
-```
-
-### Installer options
-
-![The installer's options page, with the shortcut and GPU choices highlighted](images/03-options.png)
-
-| Option | What it does |
-| --- | --- |
-| **Create a desktop shortcut** | Leave on unless you don't want the icon. |
-| **Start Kestrel Clipper when Windows starts** | Worth turning **on** — it can only catch a stream if it's running when that stream goes live. |
-| **Download the GPU speed-up** | Only appears with an NVIDIA card. About **1.1 GB**, downloaded in the background after setup. Makes editing many times faster. Leave on unless short on data or disk. |
-
-Then **Install**, wait a minute or two while it unpacks ~500 MB, and **Finish** with **Open Kestrel Clipper now**
-ticked.
-
-![The Ready to Install page](images/04-ready.png)
-![The installer extracting files](images/05-installing.png)
-![The final page, with Open Kestrel Clipper now ticked](images/06-finish.png)
-
-The first start takes a few seconds — it's starting its engine before it shows anything.
-
-### Installing over a running copy
-
-You don't have to close it first. The installer stops the running app, replaces it, and starts it again. If
-Windows ever complains it can't close the app, quit it from the tray icon and run the installer again.
-
----
+Before a manual reinstall, quit the running app from its tray menu. Closing the window alone may leave it recording in the background. Keep your data folder unless you intend to remove your library and settings.
 
 ## 3. The dashboard, page by page
 
-![The dashboard on first run, with the menu down the left highlighted](images/07-dashboard.png)
-
-The menu down the left is the whole app:
-
-| Page | What it's for |
+| Page | What to use it for |
 | --- | --- |
-| **Today** | What's live now, what's waiting for you, and how you're doing against your posting goal |
-| **Trends** | What's actually working on your own channel — topics, lengths, posting times |
-| **Streamers** | Who you follow, and the per-streamer settings |
-| **VOD analyser** | Point it at a past broadcast or a YouTube video and it finds the moments |
-| **Review** | Every clip it found, with its score and reason. This is where you'll spend your time |
-| **Campaigns** | Paid clipping campaigns — rules, links and earnings |
-| **Create** | Reel ideas it collected while watching, and B-roll it saved |
-| **Edit style** | How every clip is cut, captioned and branded |
-| **Publishing** | Where clips go, and the accounts they go to |
-| **Settings** | Everything else |
+| Today | See live channels, clips waiting, processing and idea/B-roll collection status, plus links to the next action. |
+| Trends | Review the clips, scores, topics, posts and campaign data recorded in your app. |
+| Streamers | Manage channels, see live/capture states and detected activity, watch streams and capture manually. |
+| VOD analyser | Submit a supported video link or find recent Twitch Hot clips. |
+| Review | Play outputs, inspect details, approve/reject, edit, download and get posting copy. |
+| Campaigns | Import and review briefs, manage linked channels, and log posts and deadlines. |
+| Create | Browse reel ideas and the B-roll library, and open a reel draft for review. |
+| Edit style | Set layouts, captions, effects, branding and an editable end card for future clips. |
+| Publishing | Choose manual, approval or automatic delivery and connect destinations. |
+| Settings | Manage licence, AI, quality, voice, storage and connections. |
 
 ### Closing it doesn't close it
 
-This catches everyone. Closing the window leaves the app **running in the system tray** so it doesn't miss a
-stream going live. The kestrel icon lives bottom-right near the clock, possibly behind the **^** arrow — click it
-to bring the window back, right-click it and choose **Quit** to actually stop.
-
-If you'd rather the X quit everything, turn on **Quit when I close the window** in **Settings**.
+With **Quit when I close the window** off, closing the dashboard leaves the app running in the tray. Open it again from the tray. With that option on, closing the window quits and stops capture. Use the tray Quit action when you need to be sure the app has stopped.
 
 ### It can't record while the PC is asleep
 
-If you want overnight streams, set Windows to never sleep while plugged in:
-**Settings → System → Power → Screen and sleep → When plugged in, put my device to sleep after → Never**.
-
----
+Live capture needs an awake PC and internet connection. Sleep, shutdown and network interruptions create missing footage. Keep the machine powered and check its sleep settings for long sessions.
 
 ## 4. Setting up the AI
 
-**Settings → AI judge.**
+In **Settings → AI and quality**, choose a provider and save the matching credentials. Supported choices include Claude, OpenAI, Gemini, compatible custom services and available local analysis. **Automatic** chooses from saved providers, then local AI; check the displayed active provider rather than assuming which one is being used.
 
-![The AI judge settings, with the provider, key and model fields marked](images/10-ai-settings.png)
-
-Without a key, the app still works — it scores on how hard chat reacted and how loud the stream got. That catches
-loud moments but can't tell a clutch play from someone shouting at a loading screen. With a key, it actually
-looks at the footage.
-
-### Getting a key
-
-| Provider | Where | Notes |
-| --- | --- | --- |
-| **Claude** | [console.anthropic.com](https://console.anthropic.com) → API keys | The default. Best at describing what's on screen |
-| **OpenAI** | [platform.openai.com](https://platform.openai.com/api-keys) | Fine. Use a vision-capable model |
-| **Gemini** | [aistudio.google.com](https://aistudio.google.com/app/apikey) | Has a free tier, with daily limits |
-| **Other / OpenAI-compatible** | Anything speaking the OpenAI API — OpenRouter, Together, a local server | You supply the base URL |
-| **Local (Ollama)** | Nothing to pay | Needs a decent GPU. Noticeably worse at this job |
-
-Paste the key, pick a model, click **Save**. The app stores keys encrypted on your own machine and never sends
-them anywhere except that provider.
-
-> **These keys are money.** Anyone with your key can spend on your account. Don't paste one into Discord asking
-> for help, and if you ever do, revoke it from the provider's console immediately.
+Choose an image-capable model for visual analysis. A text-only model cannot assess frames. Models and provider access change; use the provider’s own dashboard for current model availability, pricing and billing limits. A saved key does not prove requests are succeeding: check analysis results and errors.
 
 ### AI costs and choosing a model
 
-Cloud AI is optional and billed separately by the provider; it is not included in the Kestrel subscription. There is no fixed monthly AI cost. Model pricing, the number of streams, watch frequency, candidate clips, transcript length and frame usage can all affect the bill. Check your provider's current pricing and actual usage dashboard rather than relying on an old per-stream estimate.
+The number of channels, watch frequency, candidate volume, model, footage window and retries affect usage. More frequent visual checks can increase costs. Start with one stream, inspect results and provider usage, then adjust. An app setting is not a substitute for a provider-side spending limit.
 
-Review the provider's spending controls and alerts before enabling automatic analysis. Confirm whether a control actually stops requests; a budget alert may only notify you. Start with a short supervised session and check its usage before leaving several streams running.
-
-Choose an available image-capable model supported by your provider. Compare its results on your own content, including **Review → AI skipped**, and change models if important moments are missed. Local AI avoids cloud visual-analysis charges, but may judge clips less reliably and requires suitable hardware. External publishing services may also charge separately.
+The live watch and candidate-judging stages have different jobs: watch periodically samples the stream for moments; judging examines candidate footage and can trim/select a final clip. Turning a stage off changes coverage, but does not imply a fixed percentage saving.
 
 ### What the models can't do
 
-Worth knowing before you blame the app:
+AI can miss jokes, confuse a game or topic, misunderstand context and hallucinate titles. Local models may have weaker visual understanding. Generated narration also needs a factual review. Scores rank candidates; they do not predict guaranteed views, earnings or platform acceptance.
 
-- **It only sees ten still frames**, not video. Something that only reads as funny in motion — a physics glitch,
-  a badly-timed dodge — can score low because the frames look ordinary.
-- **It can't hear.** It reads a transcript. Tone, a scream, a sarcastic delivery, music — all invisible unless the
-  words carry it. (Loudness is measured separately and feeds the score.)
-- **It doesn't know what happened ten minutes ago.** By design: a clip that needs earlier context is a bad clip.
-  But it means a long-running bit will be judged on its punchline alone.
-- **It can't read a game it's never seen.** It describes what's on screen. For an obscure game it'll be vague.
-- **Local models are much worse at this.** They tend to describe rather than judge, and they approve things no
-  one would watch. Use one for privacy or zero cost, not for quality.
+### Transcription is local
 
-### The watch model
-
-**Edit style → Live AI watch** is a second pass that looks at every live stream on a timer to spot things chat
-never reacted to — chases, clutch plays, fails, big reactions, first looks. It uses the same provider as the
-judge and runs far more often, so it is the other half of your bill.
-
-| | |
-| --- | --- |
-| **Watch live streams** | On by default. Off halves your API spend and loses the quiet-but-great moments — a clean trickshot nobody in chat noticed |
-| **Look every** | 60 seconds by default. Longer means cheaper and more missed |
-| **Flag at score** | 60. How interesting a look has to be before the full judge is woken up. Raise it if the judge is being asked about too much nothing |
-
-Two free-text boxes sit underneath and are worth filling in, because they're what makes the judge score for
-*your* channel rather than a generic one:
-
-- **Channel niche** — what your channel is about (`GTA 6`, `Fortnite`, `IRL`). It is a preference, not a filter:
-  every stream is still judged on the game it's actually playing.
-- **What your channel posts** — leave blank and it's built from the niche. It also learns from every clip you
-  approve, reject or clip by hand.
-
-### Transcription is free
-
-Speech-to-text (Whisper) runs **on your PC**, not through the API — it costs nothing per clip.
-The quality setting trades speed for accuracy: `small` is the default and right for most people, `medium` is
-noticeably slower and better for mumbling or heavy accents.
-
----
+Speech-to-text runs locally using the configured model/device. Supported GPU acceleration can help. If cloud judging is enabled, transcript excerpts may still be sent to that provider along with selected frames.
 
 ## 5. Adding a streamer
 
-**Streamers** in the menu.
+Open **Streamers**, choose the platform, and add the channel name or supported channel URL. You can edit the channel details later. Profile images are retrieved automatically where available, with a fallback if retrieval fails.
 
-![The Streamers page, with the platform picker, name box and Add button marked](images/20-add-streamer.png)
+Read live status separately from capture state. **Live** means the platform check found an active stream. **Paused** means Kestrel is not capturing it. Recording/clipping status indicates active capture. A **connection problem** means the check failed; an accompanying offline label is not reliable proof of actual offline status until a successful check.
 
-1. Pick the platform: **Twitch**, **YouTube** or **Kick**.
-2. Type the channel name or paste a link. Twitch and Kick want the channel name as it appears in the URL
-   (`twitch.tv/`**`shroud`** → `shroud`). YouTube takes a handle (`@mrbeast`), a channel URL, or a channel ID.
-3. **Display name** is optional — it only changes what you see in the app and in clip credits.
-4. **Start automatically when live** ticks the common case: you want this channel clipped whenever it's on.
-5. **Add**.
-
-The card goes grey with "Checked just now" until that channel goes live. **Nothing appears while nobody is
-live, and that is normal** — most of running this app is waiting.
-
-### Picking streamers that are actually worth clipping
-
-The app can only clip what's there. What works:
-
-- **Live chat that reacts.** A stream with 30 viewers gives the chat detector nothing to work with. The AI watch
-  still covers you, but you're running on one engine instead of two.
-- **Something visual.** Gaming, IRL and reactions clip far better than a podcast, because the payoff is on
-  screen rather than in minute nine of an argument.
-- **Check their rules.** Most streamers are happy to be clipped with credit; some aren't, and a few have
-  explicit policies. The app credits the source on every clip by default — leave that on.
-- **Two or three to start.** Each extra streamer is more bandwidth, more disk and more API spend, and there is no
-  prize for following twenty and reviewing none.
+Detected category, game and activity appear when information is available. They may lag the stream or be inaccurate. **Retry** refreshes a failed status check. Check provider/network errors if every channel fails.
 
 ### Per-streamer options
 
-Click **Edit streamer** on a card.
-
-![A streamer card expanded, showing the per-streamer options](images/21-streamer-options.png)
-
-| Option | What it does |
-| --- | --- |
-| **Display name** | What you see, and what goes in the clip credit |
-| **Credit** | The exact credit line on clips from this streamer — set it if their handle differs from their channel name |
-| **Start automatically when live** | Begin clipping the moment they go live, without you being there |
-| **CPM** | What a campaign pays per 1,000 views for this streamer. Only used for the earnings estimates |
-| **Start clipping / Stop** | Start now, regardless of the automatic setting |
-| **Clip now** | Grab the last few minutes by hand — see [section 7](#7-clip-now-grabbing-a-moment-yourself) |
+Use **Start clipping** or **Pause** on an individual card. Choose **Start automatically when this streamer goes live** for channels you want to capture automatically. Added channels do not all have to be selected. **Watch stream** opens viewing and manual-capture controls; playback availability depends on the platform and stream.
 
 ### The master switch
 
-Bottom-left, the green button — **Resume selected streamers** / **Pause** — stops and starts everything at once
-without touching individual streamers. Use it when you want the PC back.
-
----
+The sidebar pause/resume control operates on selected streamers. Check its label and selection count before resuming. Live status can still be checked while clipping is paused. Pausing capture also removes the live recording input needed for new manual moments and collection.
 
 ## 6. Letting it run: the auto clipper
 
-Once a streamer is live and clipping, this is what happens, in order:
+With a selected live stream recording, Kestrel monitors stream signals and enabled AI watch checks for candidate moments. Candidates are processed, scored and either kept or skipped according to quality settings and limits. Processing needs time and usable recorded segments.
 
-1. **It records.** A rolling buffer of the last 10 minutes, in 10-second chunks. Older chunks are thrown away.
-   Nothing is kept unless a clip is made from it.
-2. **It learns what normal looks like.** For the first two minutes it measures the chat rate and the loudness so
-   it knows what a spike actually is. Nothing is clipped during this warm-up — if a channel goes live and the
-   first 120 seconds are dead, that's why.
-3. **Two detectors run.**
-   - **Chat spike** — messages suddenly arriving far faster than normal, weighted so that `KEKW`, `clip it`, `no
-     way`, 💀 and the rest count for more.
-   - **AI watch** — every 60 seconds the AI looks at the last 75 seconds of footage, transcript and chat, and
-     flags anything exciting. This is what catches great moments in a quiet chat.
-4. **The judge decides.** Anything either detector flags gets the full treatment: frames from around the moment,
-   the transcript and a chat sample go to the AI, which answers with a verdict, a score out of 100, a title, a
-   caption, hashtags, and exactly where the clip should start and end.
-5. **It edits.** Vertical crop, captions burned in, hook card, zoom punches, your branding — all per
-   [Edit style](#10-edit-style-how-your-clips-look).
-6. **It lands in Review**, or posts itself if you've set that up.
-
-### The knobs that matter
-
-| Setting | Default | What happens if you change it |
-| --- | --- | --- |
-| **How picky** (`min_virality`) | **60** | The score a clip must reach to be kept. Below it, the clip is deleted. Too little coming through? Drop to ~55. Too much rubbish? Raise to ~70 |
-| **Clips per hour, per streamer** | 3 | A cap, not a target. A better clip replaces the weakest one in the hour rather than adding to it |
-| **Chat must be this much above normal** | 3× | Raise it and only real explosions count. Lower it and quiet chats start producing clips |
-| **AI watch** | On | Off halves your API bill and loses the moments chat slept through |
-| **Only judge streams whose game contains…** | blank | Type `Grand Theft Auto` and it ignores that streamer's other games entirely |
-| **Moments to include** | blank | Free text that steers the judge: *police chases, rage, funny NPCs*. Not a filter — a nudge |
+Useful controls include minimum score, maximum clips per channel per hour, reaction requirements, AI watch frequency and permitted clip duration. Increasing output volume can increase processing and AI costs. Lowering a threshold can save weaker clips; it does not improve their quality.
 
 ### Why nothing is happening
 
-In rough order of likelihood:
-
-- **Nobody is live.** Check **Today → Live now**.
-- **It's the first two minutes.** Warm-up.
-- **Your picky score is too high.** Open **Review → AI skipped** and read what it threw away. If good stuff is
-  sitting in there, that's your answer.
-- **It's a quiet stream with AI watch off.** Turn AI watch on.
-- **The game filter is set** to something that stream isn't playing.
-
----
+Check that capture is active, enough footage has accumulated, analysis requests succeed, and there is no processing error. Quiet, repetitive or ineligible footage may be skipped. Hourly limits, score thresholds and duplicate filtering can reduce output. Inspect **AI skipped** and **Today** rather than repeatedly starting the same job.
 
 ## 7. Clip now: grabbing a moment yourself
 
-Something just happened and you don't want to wait for the detectors to agree.
+**Clip now** requests a moment from an active recording. It cannot recover footage from before recording began. A new recording needs a usable buffer; processing may wait for the current segment and any configured post-moment footage.
 
-![The Clip now button on a live streamer's card](images/22-clip-now.png)
+Open **Watch stream** for the viewing and manual capture controls. Where a delay control is available, account for playback delay between what you see and what has been recorded. Check the job status, then watch the result in Review.
 
-Press **Clip now** on a live streamer's card. It takes what's in the buffer right now — the last few minutes —
-sends it through the same judge and editor, and puts the result in Review.
+Manual capture can retain a requested moment without meeting the normal automatic score threshold, but it still needs valid footage, sufficient duration and successful rendering. It is not a promise that the clip is good or permanently exempt from deletion.
 
-Two things that are different about manual clips:
-
-- **They are never auto-deleted**, whatever they score. You asked for this one, so the janitor leaves it alone.
-- **You're limited by the buffer.** It can only cut from the last 10 minutes. If the moment was twenty minutes
-  ago it's gone — use the [VOD analyser](#8-the-vod-analyser) on the recording instead.
-
----
+**Save B-roll** captures silent supporting footage from the recording. Check the vertical and widescreen results in the B-roll library. Manual capture is useful for collecting specific shots without waiting for the automatic collector.
 
 ## 8. The VOD analyser
 
-**VOD analyser** finds the moments in something that has already happened: a past Twitch broadcast, a YouTube
-video, a local file.
+Paste a supported Twitch/Kick VOD or YouTube video/replay link and start analysis. The app scans eligible footage for candidates. Duration limits and available source access apply; unavailable, very short or unsuitable footage may produce no clips. Read the returned explanation rather than assuming every link must produce an output.
 
-![The VOD analyser, with the URL box and the options marked](images/23-vod.png)
-
-Paste a URL and press **Scan for highlights**. It downloads, scans the whole thing for likely moments, ranks
-them against each other, then fully judges and edits the best. There's no length limit.
-
-You don't have to wait for the end — **strong moments are edited and land in Review while the rest is still
-being scanned**, and the job shows a time estimate once it has measured your PC.
-
-| Option | What it does |
-| --- | --- |
-| **Moments to edit** | How many of the best moments get fully judged and cut. Default 12. This is the main cost control — a 6-hour VOD has hundreds of candidates and you don't want all of them |
-| **Maximum hours** | Stop after this much of the video. 0 = the whole thing |
-| **Story clips** | Joins 2–4 related moments into one short that tells a complete story — setup through payoff. Usually worth leaving on |
-
-A long VOD takes a while and works the disk hard. It's the right tool for a streamer who's offline right now, or
-a big event you missed.
+Watch job progress and Review while processing continues. Your clip duration and quality settings still matter. Check the current settings if a video is below the minimum usable duration or exceeds a configured scan limit.
 
 ### Hot clips
 
-Below the URL box, **Hot clips right now** does something different and often better: it finds the clips
-*viewers themselves* made of your streamers recently, ranked by views per hour. It works whether or not the
-streamer is live. **Make short** takes one of those and edits it with your own Edit style — captions, hook,
-branding — and drops it in Review.
+**Hot clips right now** discovers recent Twitch clips for eligible followed Twitch channels and ranks available results using recent viewing activity. It depends on Twitch data and access; it is not a cross-platform search for every public clip.
 
-This is the shortcut when you're starting out. Someone else already did the work of spotting the moment, and the
-view count is evidence it lands. **Only post clips of streamers who allow clipping.**
-
-A free [Twitch API key](https://dev.twitch.tv/console) is optional and adds VOD links and exact timestamps, which
-in turn unlocks **Scan VOD** — cutting your own version from the full stream instead of using the viewer's clip.
-
----
+Use **Open** to inspect the original. **Make short** sends the selected candidate through processing with the applicable edit style. AI analysis may be available, or the app may report a fallback when analysis cannot run. Check that status and inspect the final output. An imported popular clip does not automatically become yours to repost.
 
 ## 9. Review: judging what it found
 
-This is where you'll spend your time.
-
-![The Review page with a clip, its score ring and reason](images/30-review.png)
-
-Each clip shows the video, a **score out of 100**, and the reason the AI gave. The ring around the score is
-colour-coded so you can triage without reading: the higher the number, the more confident the judge is that a
-stranger would watch it to the end.
-
-| Score | What it means |
-| --- | --- |
-| **85+** | Post it. This is what auto-publish uses by default |
-| **70–84** | Good. Worth a look before posting |
-| **60–69** | Borderline — kept, but check it |
-| **Below your picky score** | Deleted automatically, unless you made it with Clip now or approved it |
+Play the complete clip before deciding. Check whether the beginning provides context, the payoff is included, captions match speech, and framing and audio work. Read the topic/game description, score and analysis details as assistance, not verified facts.
 
 ### The buttons
 
-| | |
-| --- | --- |
-| **Approve** | Keep it. If publishing is set to "when I approve", this also posts it |
-| **Reject** | Bin it. Deleted after a few days (**Settings → Delete rejected after**) |
-| **Edit** | Open it in the clip editor — see [section 11](#11-editing-a-single-clip) |
-| **Post & submit** | Gives you the file plus the title, caption and hashtags ready to paste |
-| **Download** | Just the file |
+- **Approve / Reject:** manage the review state. Approval can trigger delivery when Publishing is configured for it.
+- **Edit:** open the individual clip editor.
+- **Post kit:** get the media and suggested posting copy. Campaign-linked outputs may show **Post & submit**.
+- **Rewrite copy:** request revised copy where available; review the new text.
+- **Download:** save the rendered file.
 
-### Flags
+Available controls vary by state. Published outputs may offer **Post again**. A local saved file, an approved state and a successful platform delivery are different things.
 
-Some clips arrive flagged. A flag never means "bad clip" — it means **don't let this one post itself without a
-human looking**, so flagged clips are held out of auto-publish:
+### Flags and AI skipped
 
-| Flag | Why |
-| --- | --- |
-| **spoiler** | The title or hook gives away a story beat. Reword it and the flag stops mattering |
-| **early_violence** | Graphic violence in the first 7 seconds. YouTube pulls ads from Shorts that open that way — start the clip slightly later |
-| **gambling** | Slots, casino, betting. Platforms restrict these and most campaigns ban them outright |
-| **music** | Recognisable copyrighted music is audible. Expect it to be muted or claimed |
-
-### AI skipped
-
-The **AI skipped** tab is the most useful diagnostic in the app. It shows what was thrown away and why. Read it
-once a week:
-
-- Good moments in there → your **picky** score is too high, or your model is too weak.
-- Endless "nothing clearly happens" → that's the app working. Most of a stream genuinely isn't clippable.
-
----
+Warnings can identify quality, content or campaign concerns. Review the footage and the destination’s current rules yourself. **AI skipped** records candidates that did not pass selection; a record may have no rendered file. Rejected/skipped records and files follow configured cleanup rules.
 
 ## 10. Edit style: how your clips look
 
-**Edit style** decides how every clip is cut, captioned and branded. Change it once and everything after it
-follows.
-
-![The Edit style page with the layout and caption options](images/40-edit-style.png)
+The saved style applies to future clips. Existing outputs need an individual edit/rerender to change their appearance. Use the interactive preview and **Render real preview** to inspect the actual editing pipeline before adopting a style.
 
 ### Layout
 
-| Template | Use it when |
-| --- | --- |
-| **Auto** | Default. Looks for a facecam and picks Stream stack if it finds one, Blur fit if it doesn't |
-| **Stream stack** | Facecam on top, gameplay below. The standard gaming short |
-| **Full frame** | Gameplay cropped to fill 9:16. Best when the action is centred — you lose the edges |
-| **Blur fit** | The whole 16:9 frame, blurred bars top and bottom. Use when losing the edges would lose the joke |
-| **Branded header** | A header bar with game pills above the clip |
-| **+ Create template** | Your own layout — drag the regions where you want them |
+Choose Auto, Stream stack, Full frame, Blur fit or a branded-header layout where available. Auto can choose based on detected facecam. Check real footage: detection and cropping are not perfect, and full-frame camera scenes or unusual layouts may need manual adjustment.
 
-The panel on the right shows a live preview as you change things, and **Render real preview** runs your actual
-settings over a real clip, so you can see what a posted short will look like before you commit.
+### Captions and effects
 
-### Captions
+Choose the caption presentation, highlight colour and font. Optional hooks, zooms, sound effects, cuts and audio processing change the result. Preview for readability and comfortable pacing; enabling more effects is not automatically better.
 
-| | |
-| --- | --- |
-| **Style** | **Karaoke** (words light up as spoken — best retention), **Pop (1 word)** (one word at a time), **Boxed** (subtitle block) |
-| **Font** | Arial Black, Impact, or Montserrat Black if installed |
-| **Highlight colour** | The karaoke highlight. Bright green is the default because it survives compression |
-| **Censor swearing** | `F**K` on screen. **Leave this on** — visible swearing gets Shorts limited, and it doesn't touch the audio |
+### Branding and end card
 
-### The attention tricks
+Set your handle and upload a logo if wanted. The **End card** has a preset or custom headline, supporting text, duration and colours. Use a message appropriate to your subject, such as “Follow for more” or “Watch the full video”. It is not restricted to GTA or gaming. Campaign rules that prohibit branding can suppress the handle, logo and end card on affected clips.
 
-| | |
-| --- | --- |
-| **Auto hook** | The AI's headline on a white card over the first 3 seconds. The single biggest thing for watch time |
-| **Auto zoom** | Punches in on the payoff and on loud reactions |
-| **Impact sound** | A bass hit on the payoff, made in-app. No licensed audio, so nothing to claim |
-| **AI commentary voice-over** | A narrator sets up the clip, reacts at the key moment, and asks a question after the payoff — in your chosen voice. See below |
-| **Jump cuts** | Removes dead air (quiet, nobody talking). **Off by default on purpose** — in gameplay, silence is usually tension |
-| **Loudness −14 LUFS** | Levels everything to the loudness TikTok and Shorts expect |
+### Commentary
 
-### Branding
-
-| | |
-| --- | --- |
-| **Show handle** | Your @handle on every short, and on the end card |
-| **Show credit** | "clip: *streamer* on Twitch" under it. **Leave this on.** It's the difference between clipping and taking |
-| **Show logo** | Upload a PNG (up to 5 MB, transparent works best) for the top-right corner. Note that campaign clips which ban logos never get yours |
-| **Moments to include** | Free text that steers the AI — *police chases, rage moments, funny NPCs*. A nudge, not a filter |
-| **Branded end card** | Your message over the last couple of seconds — headline, duration, text and background colour, optional supporting line |
-
-### Commentary (optional)
-
-**AI commentary voice-over** (in the Effects panel) adds a narrator — a line setting the clip up, a reaction at
-the key moment, a question after the payoff — spoken in the voice you picked in **Settings → Voice**. It costs
-extra API calls and it changes what the clip legally is: a raw repost is someone else's content, while a clip carrying your
-own commentary is original work. That's why **clips with commentary are allowed to post to YouTube** and raw
-ones aren't.
-
----
+Optional commentary can add context, but review its facts and wording. Adding narration does not by itself guarantee originality, rights clearance, monetisation or platform acceptance.
 
 ## 11. Editing a single clip
 
-Press **Edit** on a clip in Review.
+Open **Edit** from a clip. The editor provides a draft workflow and available trim/style controls. Save your draft, use **Render preview**, then **Export clip** when satisfied. Saving a draft does not itself export a new video.
 
-You can move the start and end, change the title and captions, swap the layout, and re-render just that clip.
-Everything here is per-clip and doesn't touch your Edit style defaults.
-
-The source footage behind a clip is kept for **48 hours** (**Settings → Keep sources for**), so you can re-cut it
-with different in and out points during that window. After that the clip is final — the original is gone and only
-the rendered short remains.
-
----
+Re-cutting needs the retained source footage. Sources are cleaned up according to the source-retention setting; after expiry, a rendered short may still be downloadable while the original edit source is unavailable. Read the editor’s source status before planning a re-cut.
 
 ## 12. Publishing
 
-**Publishing.** Clips can go out by hand or on their own.
-
-![The Publishing page, with the mode, accounts and platforms](images/50-publishing.png)
-
 ### Modes
 
-| Mode | What it does |
+| Mode | Behaviour |
 | --- | --- |
-| **Off** | Nothing posts. Clips wait in Review and you post them yourself. Start here |
-| **When I approve** | Pressing Approve also posts it |
-| **Automatic** | Also posts on its own anything scoring at or above your auto-post score (default 85), as long as it carries no flags |
+| Off | Export and post yourself. Use this for first-run testing. |
+| When I approve | Approval can submit eligible clips to configured destinations. |
+| Fully automatic | Eligible clips can be submitted automatically according to the configured threshold and rules. |
 
 ### Connecting accounts
 
-Posting goes through **Upload-Post**, one API that is already approved with TikTok, Instagram and YouTube. That
-approval is the point: a brand-new TikTok developer app can only post *privately* until it's been audited, so
-going direct would mean nothing you posted was public.
+Configure the supported delivery service/profile and selected platforms in Publishing. Instagram may also have a direct Meta connection option with its own account requirements. Use the account instructions shown in the app and service; keep credentials private.
 
-1. Sign up at [upload-post.com](https://upload-post.com) and connect your TikTok / Instagram / YouTube there.
-2. Copy the **API key** into Kestrel, and the **profile name** your accounts are linked to — that's the profile
-   name (it's `default` unless you changed it), not your email.
-3. Tick the platforms. **Only tick ones you have actually connected** — a platform that is ticked here but not
-   connected over there fails every time, and the error you get back says very little.
-4. **Check setup** runs through everything that can be checked without posting: key present, platforms chosen,
-   captions within limits, the clip has somewhere to go, room left in today's caps.
+Service plans, platform permissions and quotas can change. Check current service details rather than assuming a free plan includes every platform. Kestrel also applies configured daily caps. A connected key is not proof a destination can accept your content.
 
-The last line of that check always says the same thing: whether your social accounts are really linked inside
-Upload-Post **cannot** be verified from here. The only honest test is to post one clip for real and read the
-receipt. Do that before you rely on it.
+### Receipts, failures and retries
 
-**Instagram direct** is an alternative: connect Meta's own API and Instagram posts go straight there, bypassing
-Upload-Post for that platform.
+Check delivery status for each destination. A request being queued or accepted is different from a confirmed post. If one platform succeeds and another fails, inspect the individual results before retrying so you do not unnecessarily repost the successful destination. Follow the retry controls and error guidance. Do not repeatedly resubmit a job whose status is still pending.
 
-### Which Upload-Post plan you need
-
-Read this before you plan your posting, because the free plan will not carry a clipping channel.
-
-| | |
-| --- | --- |
-| **Free** | **10 uploads a month**, and **TikTok is not included**. Fine for testing the connection; nothing more |
-| **Paid** | What you need for TikTok, and for any volume worth the name. Check [their pricing](https://upload-post.com/#pricing) for current rates |
-
-The gap is worth being blunt about: Kestrel's own cap is **15 TikTok posts a day**. The free plan is 10 a
-*month*, across all platforms. If you intend to post daily — and posting daily is the whole point, it's what
-the Trends page keeps telling you — you need the paid plan from the start. Budget for it alongside your AI key.
-
-One note on connecting: a platform can show as connected on your Upload-Post profile and still not be offered
-when you go to post, which usually means your plan doesn't include it. Trust the platform picker, not the
-summary line.
-
-### Daily caps
-
-Fifteen TikTok, ten YouTube, fifty Instagram per day. These are the app's own caps, set below the platforms'
-own limits to keep your accounts out of trouble. When one is reached, the rest wait. They sit **on top of**
-whatever your Upload-Post plan allows — the lower of the two wins.
-
-### Why YouTube is treated differently
-
-By default raw clips **don't** go to YouTube. A reposted clip of someone else's stream is exactly what YouTube's
-reused-content rules demonetise. Clips carrying your own voiceover, and voiceover reels you made in the app, are
-original content and do go there. You can override it, but understand what you're overriding.
-
----
+YouTube has an additional app eligibility guard for commentary/voiceover reels. Passing that guard does not guarantee YouTube acceptance or monetisation. Review the final content and the platform’s current rules.
 
 ## 13. Campaigns
 
-**Campaigns** is for paid clipping — where a streamer or an agency pays per 1,000 views.
+Add a campaign link, choose **Fetch from link**, and review the returned details. Publicly accessible pages may provide a brief and rules. Pages behind sign-in, membership or anti-bot restrictions may not expose all information; the app cannot invent missing terms.
 
-![The Campaigns page](images/60-campaigns.png)
+Use **Read pasted brief** as a fallback for text you can view. Complete missing fields, verify linked streamers, hashtags, mentions, branding restrictions, deadlines and payout terms, then save. A streamer name by itself is not a campaign brief.
 
-Set up a campaign with its streamer, its rate and its rules, and the app enforces the rules for you: most
-campaigns demand the streamer's name in the title and a specific hashtag in every caption, and ban gambling
-content. Those rules are applied automatically to every clip from that streamer, so you don't lose a payout to a
-missing hashtag.
+**Find campaigns on Content Rewards** searches available public listings, with search/category and matching filters. Empty results can reflect filters, unavailable public data or no matches. Open Content Rewards to check the original listing and paste the visible brief/links when necessary.
 
-**Submissions** tracks what you've sent and what it's earned, using the CPM you set per streamer.
-
----
+Review imported rules before applying them. If rules change, recheck affected clips. Log a published URL and clip against the correct campaign to track submissions and deadlines. Logging a post in Kestrel is not confirmation that the campaign accepted it or paid you. Confirm submission requirements on the original service.
 
 ## 14. Trends
 
-**Trends** reads your own posting history and tells you what's actually working — which topics land, what
-length does best, when you post, and how your streak is going.
+Trends summarises data recorded in your app: clip volume, scores, topics, time patterns, posting goals and logged campaign results. A zero can mean no data was recorded. Logged views and earnings are not an independently audited statement or a forecast.
 
-![The Trends page](images/70-trends.png)
-
-It needs **about ten posted clips** before it says anything useful; below that it will tell you so rather than
-invent a pattern from three data points. Everything on it is computed from your own clips on your own PC —
-nothing is fetched, and no data leaves the machine.
-
----
+Use the date range and report controls to compare your own activity. Suggested next actions are based on available history and can be misleading with a small sample. This page does not itself establish which posts will perform well.
 
 ## 15. Telegram approvals
 
-Approve clips from your phone without going near the PC.
+Configure a bot and the intended chat in Settings if you want review notifications and supported approval/Post kit controls. Use **Send test message** only when ready to send to that chat. Bot credentials are private.
 
-![The Telegram settings](images/80-telegram.png)
-
-1. In Telegram, message **@BotFather**, send `/newbot`, follow the prompts, and copy the token it gives you.
-2. Paste the token into **Settings → Telegram** and save.
-3. The app shows a code. Message your new bot `/start CODE`.
-
-That links your account. New clips arrive as messages with Approve / Reject buttons, and approving from Telegram
-does exactly what approving in the dashboard does — including posting, if publishing is set that way.
-
-The token is as sensitive as an API key: anyone holding it controls the bot.
-
----
+An approval from Telegram can trigger publishing under the same mode and eligibility rules as dashboard approval. Turn Publishing Off while testing notifications. If messages do not arrive, check the bot/chat setup and the displayed error; Telegram delivery and platform posting are separate connections.
 
 ## 16. Reel ideas and B-roll
 
-Under **Create**:
+### Collection
 
-**Reel ideas** — while it watches streams, the app notes ideas for shorts *you* could make: a tip that came up, a
-question chat kept asking, a thing people got wrong. Pick one and it writes a script, speaks it with a voice, and
-cuts it over B-roll. These are original content, so they can go to YouTube.
+In **Create**, enable **Collect ideas while watching** and/or **Save B-roll while watching**. Collection depends on recording, enabled analysis, eligible footage, quality thresholds and duplicate filtering. A new idea or shot is not expected on every watch cycle.
 
-**B-roll** — clean gameplay footage with the facecam cropped out and no audio, saved automatically as it runs.
-This is the footage those reels are built over. Star the good ones; the rest are deleted oldest-and-weakest-first
-once the folder passes its size limit (15 GB by default).
+Check **Today → Idea & B-roll collection** for whether collection is off, waiting for recording, active or failing. Turning collection off keeps saved library items. Try **All** if filters hide your existing ideas.
 
-**Voices** — **Edge** (Microsoft's online voices, free, the default) or **VoiceStudio** if you run it locally.
+### Reviewed reel drafts
 
----
+Open an idea’s **Review & build reel**. The review shows editable title, post caption, description and hashtags, plus narration lines and selected shots.
+
+1. Use an existing draft or **Generate AI script**. Generating a script replaces the saved draft when ready; review before doing this to work you want to keep.
+2. Edit narration and on-screen labels. Choose a shot for each line, add/remove lines and move them up or down.
+3. Preview each selected shot and use **Preview voice for line…** to listen with the service configured in Settings.
+4. **Save draft** preserves the reviewed text and shot order without rendering or posting.
+5. Choose **Render reviewed reel**. Watch progress and any error. Failed jobs keep the draft so it can be corrected and retried.
+6. Open the result in **Review** and watch the complete reel before publishing.
+
+If no usable vertical B-roll is available, collect or manually capture suitable footage, then reopen the draft. Replace missing shots. A duration estimate is approximate; narration speed affects final length.
+
+### B-roll library
+
+Search and filter saved shots, preview them, download the available aspect ratio and keep useful footage. B-roll is silent supporting material. Facecam removal and framing depend on the footage; inspect the result instead of assuming every shot is clean. Credit and permissions still matter.
+
+The library has its own storage limit and cleanup behaviour. Keep/star controls protect selected shots within the supported cleanup workflow; make your own backup for media you cannot afford to lose.
+
+### Voice
+
+Choose the voice engine and voice name in Settings, then use **Test voice**. Edge voices are an online service. A VoiceStudio address refers to the service/profile you configure. Voice quality varies by voice, text and punctuation; preview the actual narration before a full render.
 
 ## 17. Every setting, explained
 
-**Settings.** Most people never touch these. They're here so that when you do need one, you know what it does.
+Settings are grouped into AI/quality, voice, storage/cleanup and connections. Your installed version and saved choices take precedence over example defaults below.
 
-### Detection
+| Control | What it changes |
+| --- | --- |
+| AI provider/model | Service used for supported analysis; visual work needs an image-capable model. Automatic selects from available saved credentials/local analysis. |
+| Minimum clip score | Which automatic candidates are retained. Lower scores can increase weaker output. |
+| Maximum clips per streamer/hour | Limits automatic volume for a channel; a better candidate can replace a weaker one under the selection rules. |
+| Reaction requirement | Controls how much chat/audio reaction supports selection. |
+| AI watch frequency/window | How often and how much recent stream context is examined. More frequent checks can increase usage. |
+| Candidate context | Footage available before/after a moment for judging and trimming. The default context is 120 seconds before and 60 after. |
+| Clip duration | Bounds for generated clips; default minimum is 30 seconds and maximum 180. A short source may be ineligible. |
+| Idea/B-roll thresholds | Minimum quality for automatic collection; enabling collection does not override these. |
+| Voice and reel length | Narration engine/profile and target length; listen to a test and check actual output. |
+| Source retention | How long original footage is retained for re-cutting; default is 48 hours. |
+| Rejected-clip cleanup | How long rejected output is kept before cleanup. |
+| B-roll storage limit | Bounds the supporting-footage library; default is 15 GB. |
+| Branding | Handle/logo and related defaults; campaign restrictions can override them. |
+| Quit on close/startup | Whether closing the window stops the app and whether Windows starts it. |
+| Connections | Streamer details, optional delivery, Telegram and other supported service setup. |
 
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **How picky** | 60 | Score a clip must reach to be kept. The single most useful dial in the app |
-| **Chat must be this much above normal** | 3× | How big a chat spike has to be before it counts |
-| **Clips per hour, per streamer** | 3 | A cap. A better clip replaces the weakest in the hour |
-| **Check for live every** | 60s | How often offline channels are checked |
-| **Recording quality** | 1080p60 → best | Falls back down the list if the stream doesn't offer the top one |
-| **Buffer length** | 10 min | How much of each live stream is kept on disk to cut from |
-| **Before / after the moment** | 40s / 20s | The window cut around a detected moment, before the AI trims it |
-
-### The AI
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Provider / key / model** | Claude | See [section 4](#4-setting-up-the-ai) |
-| **AI watch** | On | The 60-second look at every live stream |
-| **Watch model** | Haiku 5.5 | Runs far more often than the judge — keep it cheap |
-| **Watch score needed** | 60 | How interesting the watch pass must find something before the full judge looks |
-| **Transcription quality** | small | tiny / base / small / medium. Runs on your PC, costs nothing |
-| **Shortest / longest clip** | 30s / 180s | 180 is the YouTube Shorts maximum |
-| **Only judge streams whose game contains** | blank | A hard filter on the game name |
-| **Moments to include** | blank | Free text to steer the judge |
-
-### Storage
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Delete rejected after** | 3 days | Rejected and AI-skipped clips are removed after this |
-| **Keep sources for** | 48 hours | How long a clip can still be re-cut in the editor |
-| **B-roll limit** | 15 GB | Past this, the weakest un-starred shots go first |
-| **Keep video of skipped clips** | Off | On costs disk but lets you see what was thrown away |
-
-### App behaviour
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Quit when I close the window** | Off | Off = the X leaves it clipping in the tray |
-| **Daily posting goal** | 5 | What Today and Trends measure you against |
-| **Video encoder** | auto | NVIDIA GPU when available, otherwise CPU |
-
----
+Cleanup settings affect files, not just dashboard clutter. Export or back up anything you want to retain. Monitor free space during long sessions. Keep passwords, keys and tokens out of screenshots and public issues.
 
 ## 18. Licence, trial and updates
 
 ### The trial
 
-Kestrel Clipper comes with a **7-day free trial, no card**.
-
-The clock starts with **the first processed clip**, including an AI-skipped candidate, rather than only your first exported video. If you never clip, trial access expires 21 days after the first trial check. The app shows the current trial status and expiry.
-
-The banner at the top of the dashboard always shows where you stand, with the subscribe link in it.
-
-When the trial ends, **nothing you have already made is touched**. Every clip stays on your PC and you can still
-post it. What stops is finding *new* ones.
+The download does not require a card. The 7-day trial begins with the first processed clip, including skipped candidates. If no clip is processed, unused access expires 21 days after its first trial check.
 
 ### After the trial
 
-Subscribe, then paste the licence key from your order into **Settings → Licence**.
-
-A key is tied to **one PC**. The app sends a fingerprint of the machine, not anything personal, and the first
-machine to use the key claims it. Changing PCs means resetting the key from your order page or asking support.
-
-If the licence server can't be reached, the app keeps working for **7 days** on the last good check rather than
-locking you out over a wobbly connection.
+A paid licence is needed to continue clipping after expiry. Saved clips remain on disk. Enter the licence from your Whop purchase in Settings and check activation status. App access, cloud AI billing and optional delivery-service subscriptions are separate. Check [Whop](https://whop.com/kestrel-clipper/kestrel-clipper-43/) for current plans and manage paid renewals there.
 
 ### Updates
 
-It checks once a day and tells you in the dashboard when there's a new version. **Check for updates** in
-**Settings** asks right now instead of waiting.
+Use **Check for updates** in Settings for an immediate check. When an update is offered, download it, wait for verification and choose **Install and restart**. Confirm the new version in Settings after it opens. Your saved channels, settings and clips are retained through normal updates.
 
-**Download** fetches the installer, verifies its checksum, and **Install and restart** runs it. It closes the
-running copy, installs over it and starts it again — your settings, streamers and clips are all kept.
+Known 1.4.3 update limitation: an older dashboard window can remain visible after the new app opens. Check the version in the new window and close the old dashboard; do not keep using stale update controls. If capture or versions look inconsistent, quit Kestrel from the tray and reopen the installed app once. Quitting stops active recording. Report persistence with the versions and diagnostics. Closing an old dashboard is not the same as proving that a second recording engine was running.
 
 ### Diagnostics
 
-**Settings → Download diagnostics** builds a zip of recent logs and your settings **with every key and token
-stripped out**. That's the thing to send to support when something breaks.
+**Settings → Download diagnostics** packages recent logs and settings with credential filtering. Review the archive before sharing, since channel names, local paths and operational details may still be present. Include the app version, exact action, expected result and visible error in a [support issue](https://github.com/xRedxDevilx/kestrel-clipper-releases/issues), or contact support through Whop. Do not post credentials.
 
----
-
-Something not working? See [troubleshooting](TROUBLESHOOTING.md).
+For connection failures, missing output, slow processing and installer questions, see [Troubleshooting](TROUBLESHOOTING.md).

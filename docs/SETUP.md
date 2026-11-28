@@ -1,100 +1,63 @@
-# Setting up Kestrel Clipper
+# Kestrel Clipper — first run
 
-From download to your first clip. About ten minutes, most of it waiting for the install.
+This guide covers the Windows app and the current 1.4.3 workflow. For all settings, see the [manual](MANUAL.md).
 
-**You need:** Windows 10 or 11 (64-bit), roughly 10 GB free, and the PC awake while a stream you follow is live.
+## 1. Download and install
 
----
+Open the [official latest release](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest) and download its Windows **Setup .exe**. Use the installer attached to that release, rather than a source-code ZIP or a third-party mirror.
 
-## 1. Download it
+Run the installer and choose whether to create shortcuts or start with Windows. Windows may show a reputation warning for a newer installer. Check the download source and release details. If Windows reports malware, or the file or source looks wrong, stop and contact support rather than ignoring the warning.
 
-Go to the [releases page](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest) and download
-**Kestrel.Clipper.Setup.1.3.5.exe**. It's about 171 MB.
+You need Windows 10/11, 64-bit, an internet connection and free disk space. Allow at least 10 GB for an initial test; long recordings and a growing library need more. The optional NVIDIA components accelerate supported speech processing; they are not required to try the app.
 
-## 2. Get past the blue warning
+## 2. Open the app and keep the first test local
 
-When you run it, Windows shows a blue box: **"Windows protected your PC"** with a **Don't run** button.
+Open Kestrel Clipper. In **Settings**, check the version and licence/trial state. In **Publishing**, leave delivery **Off** while testing. You can download clips and post them yourself later.
 
-**This is expected and it is not a virus warning.** Windows shows it for any program it hasn't seen downloaded
-many thousands of times yet. The certificate that would silence it costs several hundred pounds a year and
-*still* shows the warning until enough people have downloaded the file, so a small independent app like this one
-gets the warning.
+The app download does not require a card. The 7-day trial starts with the first processed clip, including a skipped candidate. If unused, trial access expires 21 days after its first check. After expiry, a paid licence is needed to continue clipping, while saved clips remain on disk. Enter your Whop licence in Settings if you have bought access.
 
-- Click the small **More info** link in the box.
-- The box grows and a **Run anyway** button appears. Click that.
+## 3. Choose your analysis
 
-**Only do this for a file you downloaded from the releases page linked above.** If you got the installer anywhere
-else, delete it. You can check your copy is the genuine one — the release page lists an SHA-256 checksum, and
-running `Get-FileHash` on the downloaded file in PowerShell should print exactly the same value.
+In **Settings → AI and quality**, choose an available provider. If you use cloud AI, save your own key and select an image-capable model for visual analysis. Usage is billed separately by the provider and depends on your settings and stream hours.
 
-## 3. Choose your options
+You can try available detection/local analysis without a cloud key. Local AI quality varies and may miss context, misidentify activity or produce weaker copy. Check every result. Cloud analysis sends selected frames and transcripts to the chosen provider; online voice generation sends narration text to its voice service.
 
-![The installer's options page, with the shortcut and GPU choices highlighted and the Next button marked](images/03-options.png)
+## 4. Add a live channel
 
-Three choices here:
+Open **Streamers**, choose Twitch, YouTube or Kick, and add the channel name or supported channel link. The app retrieves the profile image when available; it can use a fallback if the image cannot be loaded.
 
-| Option | What it does |
-| --- | --- |
-| **Create a desktop shortcut** | Leave it on unless you don't want the icon. |
-| **Start Kestrel Clipper when Windows starts** | Worth turning **on** — it can only catch a stream if it's running when that stream goes live. |
-| **Download the GPU speed-up** | Only appears if you have an NVIDIA card. It's about **1.1 GB**, downloaded in the background after setup, and makes editing many times faster. Leave it on unless you're short on data or disk. |
+Each card shows live status, capture state and available activity information. These are separate: a streamer can be live while your recording is paused. A connection error means the status check failed; it does not prove the streamer is offline. Retry and check the error before starting a clipping test.
 
-Click **Next**.
+Choose **Start clipping** on one live channel. Use the per-channel automatic-start option only for channels you want to capture when they go live. The global pause/resume control affects selected channels; you do not have to record every channel you have added.
 
-## 4. Install
+## 5. Make the first clip
 
-![The Ready to Install page with the Install button marked](images/04-ready.png)
+Keep the PC awake and online. Wait until the selected channel is recording and has accumulated footage. Open **Watch stream** and use **Clip now** after a moment you want to save. Allow time for recording segments to finish, analysis and rendering; the processing message explains progress or failure.
 
-Click **Install**, then wait. It unpacks about 500 MB of files, so give it a minute or two.
+Open **Review** and play the entire clip. Check the moment, captions, crop, audio and any detected topic/game. Manual capture can preserve a moment without meeting the automatic score threshold, but still needs usable footage and successful processing.
 
-![The installer extracting files](images/05-installing.png)
+For a quick supporting shot, **Watch stream → Save B-roll** captures silent footage from the recording. Check **Create → B-roll library** for the result.
 
-## 5. Open it
+## 6. Make it yours
 
-![The final page, with Open Kestrel Clipper now ticked and Finish marked](images/06-finish.png)
+In **Edit style**, choose the layout and captions, add your handle, and customise the **End card** headline and supporting text. It can say “Follow for more”, “Watch the full video”, or your own message; it is not tied to a particular game.
 
-Leave **Open Kestrel Clipper now** ticked and click **Finish**.
+Use the preview controls and **Render real preview** to check the style. Save the style for future clips. Use **Edit** on an existing clip to change that clip; changing the default style does not automatically remake your existing library.
 
-The first start takes a few seconds — it's starting its engine before it shows you anything. Then the dashboard
-opens in its own window.
+## 7. Export, then explore
 
-![The Kestrel Clipper dashboard on first run, with the menu down the left highlighted](images/07-dashboard.png)
+Use **Post kit** on a reviewed clip to get the file and suggested copy. Campaign-linked clips may show **Post & submit**. Check the copy and campaign rules before sharing. Approval can trigger delivery if Publishing is enabled, so keep it Off until your destinations and mode are configured deliberately.
 
-## 6. Add a streamer and start clipping
+Next, try a supported link in **VOD analyser**, explore Twitch **Hot clips**, or enable idea/B-roll collection in **Create**. Check **Today → Idea & B-roll collection** for activity, waits and errors. Collection needs eligible footage; turning it on does not guarantee a new idea or shot each cycle.
 
-1. Go to **Streamers** in the menu on the left.
-2. Pick Twitch, YouTube or Kick, type the channel name (`xqc`, or a YouTube handle like `@mrbeast`), and add it.
-3. Press **Start clipping**.
+For reels, open an idea’s **Review & build reel**, edit the narration and shots, preview the voice, save the draft and choose **Render reviewed reel**. The result returns to Review for a final watch.
 
-That's it. It now watches for that channel going live, records while it's live, and puts clips in **Review** as
-it finds moments. Nothing appears while nobody is live — that's normal.
+## If nothing appears
 
-## 7. When clips arrive
+- Confirm the channel is genuinely live, the status check succeeded, and capture is active.
+- Wait for enough recorded footage and check processing messages. A newly started recording cannot clip footage from before it began.
+- For automatic output, check AI availability, score thresholds and hourly limits. Quiet or repetitive footage can be skipped.
+- For ideas and B-roll, check collection switches and the Today collection status. An empty filtered view may hide saved items; try **All**.
+- Keep the PC awake. Closing the window may leave the app in the tray, depending on **Quit when I close the window**. Use the tray’s Quit action when you want it to stop.
 
-**Review** shows each clip with a score out of 100 and a short reason. Approve the ones you want, and
-**Post & submit** gives you the file plus a ready-made title, caption and hashtags to paste.
-
----
-
-## Two things that confuse people
-
-**Closing the window doesn't close the app.** That's deliberate — it keeps clipping in the background so it
-doesn't miss anything, and the kestrel icon in the system tray (bottom-right, near the clock, possibly behind
-the **^** arrow) brings it back. To actually quit, right-click that tray icon and choose **Quit**.
-
-If you'd rather the window's X quit the app completely, turn on **Quit when I close the window** in **Settings**.
-
-**It can't record while the PC is asleep.** If you want overnight streams, set Windows to never sleep while
-plugged in.
-
----
-
-## Getting better clips
-
-- **Add an AI key** in **Settings → AI judge** (Claude, OpenAI or Gemini). Without one it still works, scoring on
-  how hard chat reacted and how loud the stream got, but it can't understand what actually happened.
-- **Settings → How picky** sets the score a clip must reach to be kept. If too little comes through, lower it to
-  about 55; if there's too much rubbish, raise it.
-- **Review → AI skipped** shows what it rejected and why. If good moments are sitting in there, your score is too high.
-
-Something not working? See [troubleshooting](TROUBLESHOOTING.md).
+See [Troubleshooting](TROUBLESHOOTING.md) or the [manual](MANUAL.md) for more detail. If a problem persists, record the version and error, download diagnostics from Settings, review the archive, and contact support through Whop or the [issue tracker](https://github.com/xRedxDevilx/kestrel-clipper-releases/issues).

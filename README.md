@@ -1,61 +1,51 @@
 # Kestrel Clipper
 
-**Hours of streams. Moments worth sharing.** Choose channels to capture, find clip candidates, and edit vertical shorts with captions for TikTok, YouTube Shorts and Instagram Reels. Live recording requires your PC to remain awake and online.
+**Hours of streams. Moments worth sharing.** Find candidates from live streams and supported videos, then turn selected moments into vertical shorts with captions, layouts and your branding. Built for Windows, across gaming, chatting and other stream content.
 
-Recording and editing run on your PC. If you enable cloud AI, selected frames and transcripts are sent to your chosen provider. Online narration sends text to its voice service. Publishing uploads clips to connected delivery services and platforms. Local AI is optional and its quality depends on the model and hardware.
+### [Download for Windows](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest)
 
-Try the app free for **7 days, with no card for the download**. The clock starts with the first processed clip, including AI-skipped candidates. If you never clip, trial access expires 21 days after its first check. After expiry, a paid licence is needed to continue clipping; your saved clips remain on disk.
-
-Cloud AI and paid publishing services are billed separately. Costs vary with your provider, model, settings and usage. Review generated clips and campaign rules before posting; use footage you have permission to share.
-
-### [⬇ Download for Windows](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest)
-
-New here? Follow the **[setup guide](docs/SETUP.md)** — it walks through the install, including the blue
-Windows warning you will see, and getting your first clip.
-
-Want to understand what everything does? The **[full manual](docs/MANUAL.md)** covers every page and setting,
-what the AI costs to run, and how to get better clips out of it.
-
----
+Try it free for **7 days, with no card for the app download**. The trial starts with the first processed clip, including skipped candidates. Unused trial access expires 21 days after its first check. A paid licence is needed to continue clipping after expiry; saved clips remain on disk. Buying access through [Whop](https://whop.com/kestrel-clipper/kestrel-clipper-43/) starts a paid subscription; see checkout for current prices and renewal terms.
 
 ## What it does
 
-| | |
+| Feature | Workflow |
 | --- | --- |
-| **Watches live** | Add a Twitch, YouTube or Kick channel. Choose which channels to record and whether to start automatically when they go live. Your PC must be awake and online. |
-| **Finds the moment** | It reads chat and listens to the stream. When chat explodes or the streamer reacts, that moment is cut out and scored. |
-| **Edits it for you** | Vertical 9:16, facecam kept on screen, karaoke captions, swearing bleeped, the hook on screen in the first seconds. |
-| **Writes the post** | Title, caption and hashtags for each clip, ready to copy. |
-| **Tracks the money** | Paid clipping campaigns, your posts, the submit deadline on each one, views and what you earned. |
-| **Old streams too** | Paste a supported VOD or video. The app scans eligible footage and ranks candidate moments; not every video produces a clip. |
+| Streamers | Add Twitch, YouTube or Kick channels. See live status and detected activity, watch a stream, and choose which channels to record. |
+| Live clips | Detect candidate moments using stream signals and optional AI analysis. Capture a moment yourself with **Clip now** while recording. |
+| VODs and Hot clips | Scan supported video links, or discover recent Twitch clips and send selected candidates through the short-making workflow. |
+| Review and editing | Preview clips, approve or reject them, adjust individual edits, and get a **Post kit** with the file and copy. |
+| Edit style | Choose layouts, captions, hooks, branding and a custom end card. Preview before using a style on future clips. |
+| Reel ideas and B-roll | Collect ideas and silent supporting footage. Review narration, shot choices and order in a saved draft before rendering a reel. Manual B-roll capture is available from **Watch stream**. |
+| Campaigns | Import available details from a campaign link or pasted brief, complete missing fields, and track posts and submission deadlines. |
+| Publishing and Trends | Export manually, or configure connected delivery with approval or automatic modes. Track the data recorded in your app. |
 
-## What you need
+## Start with one stream
 
-- **Windows 10 or 11** (64-bit)
-- **About 10 GB free** for recordings and clips
-- **The PC awake** while a stream you follow is live — it cannot record a stream while the machine is asleep
-- **Optional:** an NVIDIA graphics card makes the editing much faster
-- **Optional:** an AI key (Claude, OpenAI or Gemini) for the smartest clip picking. Without one it still works, using chat reaction and audio.
+1. Install the latest Windows installer from the release link above.
+2. Keep **Publishing off** for your first test. Add a channel in **Streamers**.
+3. Choose a channel that is live and start clipping it. Wait for recording to become active.
+4. Use **Watch stream → Clip now**, then check processing and **Review**. A new recording needs enough footage before a clip can be made.
+5. Watch the whole result, check captions and framing, then download or use its Post kit.
 
-## Getting started
+Follow the **[setup guide](docs/SETUP.md)** for the first run, or the **[full manual](docs/MANUAL.md)** for every page and the reel draft workflow.
 
-1. [Download the installer](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest)
-2. Run the installer from this repository's release page. Windows may show a reputation warning; check the source and installer details, and contact support if Windows reports malware or anything looks wrong.
-3. Add a streamer, press **Start clipping**, and leave it running.
+## Requirements and costs
 
-Clips appear under **Review**. Approve the ones you like, and **Post & submit** gives you the file and the copy.
+- Windows 10 or 11, 64-bit, with space for recordings and generated media. Allow at least 10 GB for an initial test; ongoing use can need substantially more.
+- Your PC must stay awake and online during live recording. Pausing capture or sleeping the PC leaves a gap that cannot be recovered from the live buffer.
+- An NVIDIA GPU can accelerate supported speech processing when the optional components are installed. Speed depends on the task and hardware.
+- Cloud AI is optional and billed separately by your chosen provider. Without a cloud key, detection and available local analysis have different capabilities; local results may be less accurate.
+- Optional publishing services may have their own fees and account requirements.
 
-## Help
+Recording and editing run on your PC. Cloud AI sends selected frames and transcripts to the chosen provider; online voice services receive narration text. Publishing uploads media to connected services and platforms. Review results and campaign rules before posting, and use footage you have permission to share. Reach, earnings and platform acceptance are not guaranteed.
 
-- **[Setup guide](docs/SETUP.md)** — install and first clip, with screenshots
-- **[Troubleshooting](docs/TROUBLESHOOTING.md)** — the warning, antivirus, no clips appearing, slow edits
-- **Something broken?** [Open an issue](https://github.com/xRedxDevilx/kestrel-clipper-releases/issues). In the app, **Settings → Download diagnostics** makes a zip of recent logs with every key removed — attach it.
+## Help and updates
 
-## Updates
+- [Setup guide](docs/SETUP.md)
+- [Full manual](docs/MANUAL.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Report a problem](https://github.com/xRedxDevilx/kestrel-clipper-releases/issues). Include the app version, what you expected, and what happened. **Settings → Download diagnostics** creates a support archive with credentials filtered out; review its contents before sharing.
 
-The app checks for updates once a day and tells you when one is out. **Download update** fetches it, checks it is
-genuine, and **Install and restart** does the rest. Your clips, streamers and settings are kept.
+Use **Settings → Check for updates** to check immediately. Updates keep your saved clips, channels and settings. Check the displayed version after installation; see the manual if an old dashboard window remains open.
 
----
-
-This repository holds the downloads and the guides. The app's source code is not public.
+This repository contains public downloads and guides. The application source is not public.
