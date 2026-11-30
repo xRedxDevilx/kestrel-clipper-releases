@@ -19,6 +19,10 @@ Try it free for **7 days, with no card for the app download**. The trial starts 
 | Campaigns | Import available details from a campaign link or pasted brief, complete missing fields, and track posts and submission deadlines. |
 | Publishing and Trends | Export manually, or configure connected delivery with approval or automatic modes. Track the data recorded in your app. |
 
+### Next-release documentation draft
+
+The next candidate adds a modern Focus/Grid workspace, calendar scheduling, clearer recording recovery, **Find moments like…** preferences and per-clip draft autosave. These are unreleased until the matching installer is published. The [candidate setup guide](docs/SETUP.md) and [manual](docs/MANUAL.md) describe the changes. Webhook receiver acceptance is shown separately from public posting; native Postiz and ClipsAI integration are not included.
+
 ## Start with one stream
 
 1. Install the latest Windows installer from the release link above.
@@ -49,3 +53,4 @@ Recording and editing run on your PC. Cloud AI sends selected frames and transcr
 Use **Settings → Check for updates** to check immediately. Updates keep your saved clips, channels and settings. Check the displayed version after installation; see the manual if an old dashboard window remains open.
 
 This repository contains public downloads and guides. The application source is not public.
+

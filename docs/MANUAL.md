@@ -1,6 +1,6 @@
 # Kestrel Clipper — the complete guide
 
-For the Windows app, updated for the 1.4.3 workflow. Start with the [setup guide](SETUP.md) if you have not made your first clip. Button availability depends on the clip state, selected provider and connected services.
+Documentation draft for the next Windows release candidate. The published app is currently 1.4.3; candidate features described here are not shipped until the matching installer is released. Start with the [setup guide](SETUP.md) if you have not made your first clip. Button availability depends on the clip state, selected provider and connected services.
 
 ## Contents
 
@@ -72,6 +72,8 @@ Choose an image-capable model for visual analysis. A text-only model cannot asse
 
 ### AI costs and choosing a model
 
+Edit style shows a maximum number of watch analyses per recording hour for the selected interval. This is a call-frequency limit, not a price estimate. Clip judging, VOD scans and reel generation use additional calls. Use your provider's usage page to see actual charges.
+
 The number of channels, watch frequency, candidate volume, model, footage window and retries affect usage. More frequent visual checks can increase costs. Start with one stream, inspect results and provider usage, then adjust. An app setting is not a substitute for a provider-side spending limit.
 
 The live watch and candidate-judging stages have different jobs: watch periodically samples the stream for moments; judging examines candidate footage and can trim/select a final clip. Turning a stage off changes coverage, but does not imply a fixed percentage saving.
@@ -85,6 +87,10 @@ AI can miss jokes, confuse a game or topic, misunderstand context and hallucinat
 Speech-to-text runs locally using the configured model/device. Supported GPU acceleration can help. If cloud judging is enabled, transcript excerpts may still be sent to that provider along with selected frames.
 
 ## 5. Adding a streamer
+
+If watching Twitch requires an account, use **Prepare Twitch viewing → Open Twitch sign-in** in the browser opened by Kestrel, sign in there and return to the app. **I've signed in** records your confirmation; it does not prove that every restricted stream will play. Browser viewing and recording access are separate. Kestrel never asks for your Twitch password.
+
+An interrupted recorder is shown separately from an activity-refresh problem. A healthy recorder continues if only activity metadata fails. Unexpected recording exits get a delayed retry; **Retry** or **Start clipping** tries immediately. Check the actual recording state before expecting new clips.
 
 Open **Streamers**, choose the platform, and add the channel name or supported channel URL. You can edit the channel details later. Profile images are retrieved automatically where available, with a fallback if retrieval fails.
 
@@ -134,6 +140,8 @@ Use **Open** to inspect the original. **Make short** sends the selected candidat
 
 ## 9. Review: judging what it found
 
+Use **Focus view** for a large clip and queue, or **Grid view** for an overview. Up/Down moves through the focused queue. **Why this score** shows component scores and model-cited quotes where available; compare those quotes with the preview and transcript. The scores help rank moments and do not predict views or earnings. **Delivered** includes successful service hand-offs; inspect each receipt for its actual state.
+
 Play the complete clip before deciding. Check whether the beginning provides context, the payoff is included, captions match speech, and framing and audio work. Read the topic/game description, score and analysis details as assistance, not verified facts.
 
 ### The buttons
@@ -172,11 +180,19 @@ Optional commentary can add context, but review its facts and wording. Adding na
 
 ## 11. Editing a single clip
 
-Open **Edit** from a clip. The editor provides a draft workflow and available trim/style controls. Save your draft, use **Render preview**, then **Export clip** when satisfied. Saving a draft does not itself export a new video.
+Open **Edit** from a clip. The six tabs cover Timing, Framing, Captions, Brand & audio, Content and History. Use the source player to select the cut and crop; the output player shows the last completed render. Use **Render preview**, then **Export clip** when satisfied.
+
+Changed drafts autosave after a short typing pause. **Save draft** saves immediately. Wait for the saved message; if saving fails, correct any invalid fields and use Save draft to retry. Closing waits for an in-flight save and checks for unsaved edits. Saving never exports, approves, schedules or posts. Undo/Redo are available while editing, the last 12 saved project revisions are retained, and earlier exports remain downloadable.
 
 Re-cutting needs the retained source footage. Sources are cleaned up according to the source-retention setting; after expiry, a rendered short may still be downloadable while the original edit source is unavailable. Read the editor’s source status before planning a re-cut.
 
 ## 12. Publishing
+
+### Schedule in the calendar
+
+Choose **Schedule post** on a new or approved clip in Review. Select a future time and destinations, then **Approve and schedule**. This queues the reviewed file/copy; it does not upload immediately. The calendar uses the PC's local timezone and also shows the saved timezone and exact UTC time. During a repeated daylight-saving hour the picker chooses its first occurrence; check UTC before saving. Choose **List view** for an agenda, or reschedule/cancel an active queue entry.
+
+Keep Kestrel running and the PC awake/online. Closing only the dashboard can leave the engine running in the tray, depending on the quit-on-close setting. Quitting or shutting down stops the local queue; it is not cloud scheduling. Publishing Off pauses deliveries. Entries more than 15 minutes late are marked missed and need a new time. Interrupted deliveries need review so they are not blindly resent. Changed media, copy, campaign terms or destinations also require review/rescheduling. Successful per-destination receipts are retained when retrying a partial delivery.
 
 ### Modes
 
@@ -194,11 +210,15 @@ Service plans, platform permissions and quotas can change. Check current service
 
 ### Receipts, failures and retries
 
+New webhook receipts say **Receiver accepted** in Review and the calendar. This confirms that the adapter received the clip, not that the clip is publicly live. Check the destination account. Older receipts may not record this distinction and are not retroactively verified. A webhook URL is an adapter connection; it is not a native Postiz API connection.
+
 Check delivery status for each destination. A request being queued or accepted is different from a confirmed post. If one platform succeeds and another fails, inspect the individual results before retrying so you do not unnecessarily repost the successful destination. Follow the retry controls and error guidance. Do not repeatedly resubmit a job whose status is still pending.
 
 YouTube has an additional app eligibility guard for commentary/voiceover reels. Passing that guard does not guarantee YouTube acceptance or monetisation. Review the final content and the platform’s current rules.
 
 ## 13. Campaigns
+
+Imported fields are a preview, not a saved campaign. Public rules documents can fill gaps when their links are exposed. Missing or unverified fields remain highlighted; review the source rules and complete them before saving. The current public listings may have no match for a particular streamer.
 
 Add a campaign link, choose **Fetch from link**, and review the returned details. Publicly accessible pages may provide a brief and rules. Pages behind sign-in, membership or anti-bot restrictions may not expose all information; the app cannot invent missing terms.
 
@@ -223,6 +243,8 @@ An approval from Telegram can trigger publishing under the same mode and eligibi
 ## 16. Reel ideas and B-roll
 
 ### Collection
+
+Use **Create → Reel ideas → Reel idea selectivity** to change the minimum idea score independently of clip or B-roll thresholds. Lower means more ideas, including weaker ones; higher means fewer. It applies to new ideas only. The Today collection card distinguishes reading, analysing, saving eligible media and a finished check; a finished check can legitimately save nothing.
 
 In **Create**, enable **Collect ideas while watching** and/or **Save B-roll while watching**. Collection depends on recording, enabled analysis, eligible footage, quality thresholds and duplicate filtering. A new idea or shot is not expected on every watch cycle.
 
@@ -252,6 +274,8 @@ The library has its own storage limit and cleanup behaviour. Keep/star controls 
 Choose the voice engine and voice name in Settings, then use **Test voice**. Edge voices are an online service. A VoiceStudio address refers to the service/profile you configure. Voice quality varies by voice, text and punctuation; preview the actual narration before a full render.
 
 ## 17. Every setting, explained
+
+In **Settings → Language**, choose English, Hindi or Spanish for supported interface labels, and set the default reel language separately. Generated reel narration, captions and labels use that chosen language; check the actual wording and voice. Changing the interface language does not translate a stream, an existing transcript, user-entered text or previously generated media. Some detailed diagnostics and technical messages remain in English.
 
 Settings are grouped into AI/quality, voice, storage/cleanup and connections. Your installed version and saved choices take precedence over example defaults below.
 
@@ -296,3 +320,4 @@ Known 1.4.3 update limitation: an older dashboard window can remain visible afte
 **Settings → Download diagnostics** packages recent logs and settings with credential filtering. Review the archive before sharing, since channel names, local paths and operational details may still be present. Include the app version, exact action, expected result and visible error in a [support issue](https://github.com/xRedxDevilx/kestrel-clipper-releases/issues), or contact support through Whop. Do not post credentials.
 
 For connection failures, missing output, slow processing and installer questions, see [Troubleshooting](TROUBLESHOOTING.md).
+
