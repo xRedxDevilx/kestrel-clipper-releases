@@ -1,6 +1,6 @@
 # Kestrel Clipper — the complete guide
 
-Documentation draft for the next Windows release candidate. The published app is currently 1.4.3; candidate features described here are not shipped until the matching installer is released. Start with the [setup guide](SETUP.md) if you have not made your first clip. Button availability depends on the clip state, selected provider and connected services.
+Guide for Kestrel Clipper 1.5.0. Start with the [setup guide](SETUP.md) if you have not made your first clip. Button availability depends on the clip state, selected provider and connected services.
 
 ## Contents
 
@@ -313,7 +313,7 @@ A paid licence is needed to continue clipping after expiry. Saved clips remain o
 
 Use **Check for updates** in Settings for an immediate check. When an update is offered, download it, wait for verification and choose **Install and restart**. Confirm the new version in Settings after it opens. Your saved channels, settings and clips are retained through normal updates.
 
-Known 1.4.3 update limitation: an older dashboard window can remain visible after the new app opens. Check the version in the new window and close the old dashboard; do not keep using stale update controls. If capture or versions look inconsistent, quit Kestrel from the tray and reopen the installed app once. Quitting stops active recording. Report persistence with the versions and diagnostics. Closing an old dashboard is not the same as proving that a second recording engine was running.
+Version 1.5.0 fixes the older dashboard window remaining after an update. Installed upgrade tests confirmed one dashboard after restarting while preserving activation and saved data. If you still see an old window, check the displayed version and close stale controls. If capture or versions look inconsistent, quit Kestrel from the tray and reopen the installed app once. Quitting stops active recording. Report persistence with the versions and diagnostics.
 
 ### Diagnostics
 

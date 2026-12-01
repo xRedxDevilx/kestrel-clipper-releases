@@ -19,13 +19,13 @@ Try it free for **7 days, with no card for the app download**. The trial starts 
 | Campaigns | Import available details from a campaign link or pasted brief, complete missing fields, and track posts and submission deadlines. |
 | Publishing and Trends | Export manually, or configure connected delivery with approval or automatic modes. Track the data recorded in your app. |
 
-### Next-release documentation draft
+### New in 1.5.0
 
-The next candidate adds a modern Focus/Grid workspace, calendar scheduling, clearer recording recovery, **Find moments like…** preferences and per-clip draft autosave. These are unreleased until the matching installer is published. The [candidate setup guide](docs/SETUP.md) and [manual](docs/MANUAL.md) describe the changes. Webhook receiver acceptance is shown separately from public posting; native Postiz and ClipsAI integration are not included.
+Version 1.5.0 adds a modern Focus/Grid workspace, calendar scheduling, clearer recording recovery, **Find moments like…** preferences and per-clip draft autosave. The [setup guide](docs/SETUP.md) and [manual](docs/MANUAL.md) describe the changes. Webhook receiver acceptance is shown separately from public posting; native Postiz and ClipsAI integration are not included.
 
-### Workspace preview — 1.5.0 candidate
+### Workspace — 1.5.0
 
-Actual candidate UI with owned demonstration footage and simulated streamer states. Review defaults to score cards; Focus view remains optional.
+Actual 1.5.0 UI with owned demonstration footage and simulated streamer states. Review defaults to score cards; Focus view remains optional.
 
 ![Review score cards](docs/assets/workspace/review.jpg)
 

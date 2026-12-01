@@ -1,6 +1,6 @@
 # Kestrel Clipper — first run
 
-Draft for the next Windows release candidate; the currently published version is 1.4.3. New candidate controls become available only after the matching installer is released. For all settings, see the [manual](MANUAL.md).
+Setup guide for Kestrel Clipper 1.5.0. For all settings, see the [manual](MANUAL.md).
 
 ## 1. Download and install
 
