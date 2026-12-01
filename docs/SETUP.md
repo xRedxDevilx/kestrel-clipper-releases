@@ -1,6 +1,6 @@
 # Kestrel Clipper — first run
 
-This guide covers the Windows app and the current 1.4.3 workflow. For all settings, see the [manual](MANUAL.md).
+Setup guide for Kestrel Clipper 1.5.0. For all settings, see the [manual](MANUAL.md).
 
 ## 1. Download and install
 
@@ -32,6 +32,8 @@ Choose **Start clipping** on one live channel. Use the per-channel automatic-sta
 
 ## 5. Make the first clip
 
+On Streamers, optionally fill **Find moments like…** and **Save preferences** to steer future live/VOD analysis. Use ordinary descriptions such as useful explanations, close finishes or funny reactions. Leave it blank for broad selection; it does not restrict the product to a particular game.
+
 Keep the PC awake and online. Wait until the selected channel is recording and has accumulated footage. Open **Watch stream** and use **Clip now** after a moment you want to save. Allow time for recording segments to finish, analysis and rendering; the processing message explains progress or failure.
 
 Open **Review** and play the entire clip. Check the moment, captions, crop, audio and any detected topic/game. Manual capture can preserve a moment without meeting the automatic score threshold, but still needs usable footage and successful processing.
@@ -45,6 +47,10 @@ In **Edit style**, choose the layout and captions, add your handle, and customis
 Use the preview controls and **Render real preview** to check the style. Save the style for future clips. Use **Edit** on an existing clip to change that clip; changing the default style does not automatically remake your existing library.
 
 ## 7. Export, then explore
+
+**Edit** on a clip opens Clip Studio. Changes autosave after a typing pause; check the saved status, render a preview and export. Earlier exports remain available. Draft saving itself never posts.
+
+To queue a reviewed clip, choose **Schedule post** in Review. Publishing shows a calendar or list, with reschedule/cancel controls. Check the displayed local timezone and UTC time. Keep Kestrel running and the PC awake/online; Publishing Off pauses the queue, and posts over 15 minutes late need a new time. Receiver accepted means a webhook adapter received the clip, not that it is publicly posted.
 
 Use **Post kit** on a reviewed clip to get the file and suggested copy. Campaign-linked clips may show **Post & submit**. Check the copy and campaign rules before sharing. Approval can trigger delivery if Publishing is enabled, so keep it Off until your destinations and mode are configured deliberately.
 
@@ -61,3 +67,4 @@ For reels, open an idea’s **Review & build reel**, edit the narration and shot
 - Keep the PC awake. Closing the window may leave the app in the tray, depending on **Quit when I close the window**. Use the tray’s Quit action when you want it to stop.
 
 See [Troubleshooting](TROUBLESHOOTING.md) or the [manual](MANUAL.md) for more detail. If a problem persists, record the version and error, download diagnostics from Settings, review the archive, and contact support through Whop or the [issue tracker](https://github.com/xRedxDevilx/kestrel-clipper-releases/issues).
+
