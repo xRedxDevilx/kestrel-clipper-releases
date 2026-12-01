@@ -140,7 +140,7 @@ Use **Open** to inspect the original. **Make short** sends the selected candidat
 
 ## 9. Review: judging what it found
 
-Use **Focus view** for a large clip and queue, or **Grid view** for an overview. Up/Down moves through the focused queue. **Why this score** shows component scores and model-cited quotes where available; compare those quotes with the preview and transcript. The scores help rank moments and do not predict views or earnings. **Delivered** includes successful service hand-offs; inspect each receipt for its actual state.
+Review opens with **Grid view** unless you previously selected Focus. Each card keeps its score ring, preview, title and review controls together for comparison. Use **Focus view** for a large clip and queue; the app remembers your choice. Up/Down moves through the focused queue. **Why this score** shows component scores and model-cited quotes where available; compare those quotes with the preview and transcript. The scores help rank moments and do not predict views or earnings. **Delivered** includes successful service hand-offs; inspect each receipt for its actual state.
 
 Play the complete clip before deciding. Check whether the beginning provides context, the payoff is included, captions match speech, and framing and audio work. Read the topic/game description, score and analysis details as assistance, not verified facts.
 
@@ -271,7 +271,7 @@ The library has its own storage limit and cleanup behaviour. Keep/star controls 
 
 ### Voice
 
-Choose the voice engine and voice name in Settings, then use **Test voice**. Edge voices are an online service. A VoiceStudio address refers to the service/profile you configure. Voice quality varies by voice, text and punctuation; preview the actual narration before a full render.
+Choose the voice engine and voice name in Settings, then use **Test voice**. Edge voices are an online service; an available engine does not prove playback works. Empty responses and stalled requests report an error so you can retry or choose another service. A VoiceStudio address refers to the service/profile you configure. Voice quality varies by voice, text and punctuation; preview the actual narration before a full render.
 
 ## 17. Every setting, explained
 

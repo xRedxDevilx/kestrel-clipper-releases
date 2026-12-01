@@ -23,6 +23,16 @@ Try it free for **7 days, with no card for the app download**. The trial starts 
 
 The next candidate adds a modern Focus/Grid workspace, calendar scheduling, clearer recording recovery, **Find moments like…** preferences and per-clip draft autosave. These are unreleased until the matching installer is published. The [candidate setup guide](docs/SETUP.md) and [manual](docs/MANUAL.md) describe the changes. Webhook receiver acceptance is shown separately from public posting; native Postiz and ClipsAI integration are not included.
 
+### Workspace preview — 1.5.0 candidate
+
+Actual candidate UI with owned demonstration footage and simulated streamer states. Review defaults to score cards; Focus view remains optional.
+
+![Review score cards](docs/assets/workspace/review.jpg)
+
+![Streamer controls](docs/assets/workspace/streamers.jpg)
+
+![Publishing calendar](docs/assets/workspace/calendar.jpg)
+
 ## Start with one stream
 
 1. Install the latest Windows installer from the release link above.
