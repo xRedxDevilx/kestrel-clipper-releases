@@ -1,8 +1,8 @@
 {
-  "version": "1.5.0",
-  "url": "https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/download/v1.5.0/Kestrel.Clipper.Setup.1.5.0.exe",
-  "sha256": "f975958aea969db71079aaadb58df128f6d50fb435f61c80d359d17b0c6af6eb",
-  "size": 179828396,
-  "page": "https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/tag/v1.5.0",
-  "notes": "Kestrel Clipper 1.5.0. See the public release page for the full changes."
+  "version": "1.5.6",
+  "url": "https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/download/v1.5.6/Kestrel.Clipper.Setup.1.5.6.exe",
+  "sha256": "86bc561870df81c0731ae474780a2fd53afe7390679ea0acb0787c53699c75a5",
+  "size": 180113592,
+  "page": "https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/tag/v1.5.6",
+  "notes": "Kestrel Clipper 1.5.6: Afterglow workspace, campaign safeguards, batch scheduling, clearer AI status, improved clip selection and narration timing. Guides included on the release page."
 }
