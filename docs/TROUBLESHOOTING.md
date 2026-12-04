@@ -7,21 +7,10 @@ and attach a diagnostics zip — **Settings → Download diagnostics** makes one
 
 ## "Windows protected your PC"
 
-![The blue SmartScreen warning, with More info and Run anyway circled](images/08-smartscreen.png)
+Read the [illustrated Windows installation guide](WINDOWS-INSTALL.md). It shows the supplied warning screens, explains **More info** and **Run anyway**, and walks through checking the official download and SHA-256 checksum first.
 
-**This is expected.** Windows shows it for any program it has not seen many times before, and a certificate that
-would quiet it costs several hundred pounds a year while still showing the warning until enough people have
-downloaded the file. Kestrel Clipper is a small independent app, so you get the warning.
+The current installer may show **Unknown publisher**. This is a reputation warning, not proof that the file is safe. Stop if malware is reported, the checksum/source differs or you are unsure. Keep Defender, SmartScreen and Smart App Control enabled.
 
-Click **More info**, then **Run anyway**.
-
-**Only do that for a file you downloaded from
-[this repository's releases page](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest).**
-If you got the installer anywhere else, delete it. You can check a download is genuine: each release lists an
-SHA-256 checksum, and in PowerShell `Get-FileHash "$HOME\Downloads\Kestrel Clipper Setup 1.3.5.exe"` should print
-the same value.
-
----
 
 ## Setup says it cannot close the app
 

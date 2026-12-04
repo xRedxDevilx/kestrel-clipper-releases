@@ -6,7 +6,9 @@ Setup guide for Kestrel Clipper 1.5.6. For all settings, see the [manual](MANUAL
 
 Open the [official latest release](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest) and download its Windows **Setup .exe**. Use the installer attached to that release, rather than a source-code ZIP or a third-party mirror.
 
-Run the installer and choose whether to create shortcuts or start with Windows. Windows may show a reputation warning for a newer installer. Check the download source and release details. If Windows reports malware, or the file or source looks wrong, stop and contact support rather than ignoring the warning.
+Before running the installer, read [Windows installation: verify first](WINDOWS-INSTALL.md), with the actual warning screenshots and arrows. The current installer may show **“Windows protected your PC”** and **Unknown publisher**. Verify the official release and SHA-256 checksum before choosing whether to proceed. Stop if malware is reported, details differ or you are unsure; keep Windows protection enabled.
+
+Run the verified installer and choose whether to create shortcuts or start with Windows.
 
 You need Windows 10/11, 64-bit, an internet connection and free disk space. Allow at least 10 GB for an initial test; long recordings and a growing library need more. The optional NVIDIA components accelerate supported speech processing; they are not required to try the app.
 

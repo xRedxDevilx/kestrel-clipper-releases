@@ -8,6 +8,12 @@
 
 The app download needs no card. It includes **30 days of evaluation from your first processed clip**, including skipped candidates; unused access ends 30 days after its first check. Continuing after expiry requires a paid licence, available for **£15/year** through [Whop](https://whop.com/kestrel-clipper/kestrel-clipper-43/). No automatic charge is created by downloading the app. Saved clips stay on disk. Whop purchases renew annually unless cancelled; checkout shows taxes and renewal terms.
 
+## Installing on Windows
+
+Windows may show **“Windows protected your PC”** and **Unknown publisher** for this installer. Read the [illustrated installation guide](docs/WINDOWS-INSTALL.md) before continuing: check the official source and release checksum first. Stop if malware is reported, details differ or you are unsure. Keep Windows protection enabled.
+
+**Which download?** Choose the **Windows Setup .exe** under release assets. GitHub's **Source code** ZIP/tar.gz archives contain this public documentation repository, not the private Kestrel application source.
+
 ## What it does
 
 | Feature | Workflow |
