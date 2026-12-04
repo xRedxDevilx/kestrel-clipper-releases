@@ -4,7 +4,9 @@
 
 ### [Download for Windows](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest)
 
-Try it free for **7 days, with no card for the app download**. The trial starts with the first processed clip, including skipped candidates. Unused trial access expires 21 days after its first check. A paid licence is needed to continue clipping after expiry; saved clips remain on disk. Buying access through [Whop](https://whop.com/kestrel-clipper/kestrel-clipper-43/) starts a paid subscription; see checkout for current prices and renewal terms.
+**Everything to get started:** [Setup](docs/SETUP.md) · [Manual](docs/MANUAL.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Release files and checksums](https://github.com/xRedxDevilx/kestrel-clipper-releases/releases/latest). The release also includes a downloadable guides ZIP and third-party notices.
+
+The app download needs no card. It includes **30 days of evaluation from your first processed clip**, including skipped candidates; unused access ends 30 days after its first check. Continuing after expiry requires a paid licence, available for **£15/year** through [Whop](https://whop.com/kestrel-clipper/kestrel-clipper-43/). No automatic charge is created by downloading the app. Saved clips stay on disk. Whop purchases renew annually unless cancelled; checkout shows taxes and renewal terms.
 
 ## What it does
 
@@ -19,11 +21,13 @@ Try it free for **7 days, with no card for the app download**. The trial starts 
 | Campaigns | Import available details from a campaign link or pasted brief, complete missing fields, and track posts and submission deadlines. |
 | Publishing and Trends | Export manually, or configure connected delivery with approval or automatic modes. Track the data recorded in your app. |
 
-### New in 1.5.0
+### New in 1.5.6
 
-Version 1.5.0 adds a modern Focus/Grid workspace, calendar scheduling, clearer recording recovery, **Find moments like…** preferences and per-clip draft autosave. The [setup guide](docs/SETUP.md) and [manual](docs/MANUAL.md) describe the changes. Webhook receiver acceptance is shown separately from public posting; native Postiz and ClipsAI integration are not included.
+The Afterglow workspace adds a personal greeting, clearer next actions, Activity for jobs and failures, simpler Review actions, and batch review/scheduling. Campaign imports distinguish public details from joined rules. Clip selection respects your thresholds, suppresses overlapping moments in a VOD scan and flags cuts needing review. AI availability is shown separately from saved credentials, and narrated reels can use validated word timings from the voice service. See the [setup guide](docs/SETUP.md) and [manual](docs/MANUAL.md).
 
-### Workspace — 1.5.0
+Webhook receiver acceptance is shown separately from public posting; native Postiz and ClipsAI integrations are not included.
+
+### Workspace examples
 
 Actual 1.5.0 UI with owned demonstration footage and simulated streamer states. Review defaults to score cards; Focus view remains optional.
 

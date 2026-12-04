@@ -1,6 +1,6 @@
 # Kestrel Clipper — first run
 
-Setup guide for Kestrel Clipper 1.5.0. For all settings, see the [manual](MANUAL.md).
+Setup guide for Kestrel Clipper 1.5.6. For all settings, see the [manual](MANUAL.md).
 
 ## 1. Download and install
 
@@ -14,11 +14,11 @@ You need Windows 10/11, 64-bit, an internet connection and free disk space. Allo
 
 Open Kestrel Clipper. In **Settings**, check the version and licence/trial state. In **Publishing**, leave delivery **Off** while testing. You can download clips and post them yourself later.
 
-The app download does not require a card. The 7-day trial starts with the first processed clip, including a skipped candidate. If unused, trial access expires 21 days after its first check. After expiry, a paid licence is needed to continue clipping, while saved clips remain on disk. Enter your Whop licence in Settings if you have bought access.
+The app download does not require a card. The 30-day evaluation starts with the first processed clip, including a skipped candidate. If unused, trial access expires 30 days after its first check. After expiry, a £15/year paid licence is needed to continue clipping, while saved clips remain on disk. Downloading does not create an automatic charge. Buying through Whop starts an annually renewing subscription unless cancelled. Enter your Whop licence in Settings if you have bought access.
 
 ## 3. Choose your analysis
 
-In **Settings → AI and quality**, choose an available provider. If you use cloud AI, save your own key and select an image-capable model for visual analysis. Usage is billed separately by the provider and depends on your settings and stream hours.
+In **Settings → AI and quality**, choose an available provider. A saved API key is not proof of credits or a successful request: check the actual AI status and its error details. A clip marked **Not AI-checked** has no saved AI judgement; a score alone does not establish that cloud analysis ran. If you use cloud AI, save your own key and select an image-capable model for visual analysis. Usage is billed separately by the provider and depends on your settings and stream hours.
 
 You can try available detection/local analysis without a cloud key. Local AI quality varies and may miss context, misidentify activity or produce weaker copy. Check every result. Cloud analysis sends selected frames and transcripts to the chosen provider; online voice generation sends narration text to its voice service.
 

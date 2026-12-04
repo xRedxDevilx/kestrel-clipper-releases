@@ -1,6 +1,15 @@
 # Kestrel Clipper — the complete guide
 
-Guide for Kestrel Clipper 1.5.0. Start with the [setup guide](SETUP.md) if you have not made your first clip. Button availability depends on the clip state, selected provider and connected services.
+Guide for Kestrel Clipper 1.5.6. Start with the [setup guide](SETUP.md) if you have not made your first clip. Button availability depends on the clip state, selected provider and connected services.
+
+## What changed in 1.5.6
+
+- Afterglow keeps the vertical navigation and adds a personal greeting, clearer Today next steps and simpler Review actions. Grid cards align while Focus view remains available.
+- Activity brings scans, renders and failures together. Batch review and scheduling help with larger libraries; Publishing makes paused queues, missed jobs and PC awake requirements explicit.
+- Campaign import starts with discovery/public details, then asks you to join externally when required and add the rules link or missing brief. Review imported rules before saving or submitting; a public campaign card is not proof of complete requirements.
+- A saved AI key does not prove that the provider has credits or is reachable. Check actual AI status/error details. **Not AI-checked** means no AI judgement is saved for that clip. Cut-boundary warnings appear without opening Details.
+- VOD selection honours quality thresholds through final ranking and skips substantially overlapping moments within a scan. Duration/word-boundary checks can flag manual review and block automatic posting. Accurate VOD cuts can take longer to process.
+- Narrated reels use validated voice-service word events where available; if timing is missing or invalid, the existing estimate remains the fallback. Review captions, speech and facts yourself.
 
 ## Contents
 
@@ -303,11 +312,11 @@ Cleanup settings affect files, not just dashboard clutter. Export or back up any
 
 ### The trial
 
-The download does not require a card. The 7-day trial begins with the first processed clip, including skipped candidates. If no clip is processed, unused access expires 21 days after its first trial check.
+The download does not require a card. The 30-day evaluation begins with the first processed clip, including skipped candidates. If no clip is processed, unused access expires 30 days after its first trial check.
 
 ### After the trial
 
-A paid licence is needed to continue clipping after expiry. Saved clips remain on disk. Enter the licence from your Whop purchase in Settings and check activation status. App access, cloud AI billing and optional delivery-service subscriptions are separate. Check [Whop](https://whop.com/kestrel-clipper/kestrel-clipper-43/) for current plans and manage paid renewals there.
+A £15/year paid licence is needed to continue clipping after expiry. The download itself creates no automatic charge. Whop purchases renew annually unless cancelled. Saved clips remain on disk. Enter the licence from your Whop purchase in Settings and check activation status. App access, cloud AI billing and optional delivery-service subscriptions are separate. Check [Whop](https://whop.com/kestrel-clipper/kestrel-clipper-43/) for current plans and manage paid renewals there.
 
 ### Updates
 
