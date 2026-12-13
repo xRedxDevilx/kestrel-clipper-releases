@@ -1,12 +1,8 @@
 # Posting to Instagram straight from your PC
 
-Kestrel can post Reels through Meta's own API instead of going via Upload-Post. It is free, there is no
-middleman, and because it uses the official API rather than a browser pretending to be you, there is no
-ban risk.
+Kestrel Clipper 1.5.6 can publish Reels through Meta's official API instead of routing Instagram through Upload-Post. This is the Facebook Login route implemented by the app, not the separate Slatefox comment-to-DM service.
 
-The catch is that Meta makes you create a developer app to get a token. It is about fifteen minutes of
-clicking, once. **Most people should just use Upload-Post** — this is for people who would rather not pay
-a second subscription, or who want their footage to touch nothing but their own machine and Meta.
+Direct publishing needs Meta developer setup and appropriate account permissions. Setup time and availability vary. Using the official API does not remove platform restrictions, content rules or the possibility of account enforcement. Review the app's connection instructions before choosing this route.
 
 ## What you need before you start
 
@@ -24,8 +20,7 @@ Three values, which go into Settings → Publishing → Advanced:
 - **A user access token** with these four permissions:
   `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`
 
-You paste a short-lived token. Kestrel exchanges it for a long-lived Page token that does not expire, so
-this is genuinely a one-time setup.
+Kestrel uses the supplied app credentials to exchange the user token, then requests accessible Facebook Pages and their linked Instagram accounts. The app selects the first linked account returned, so verify the displayed Instagram username and Page before enabling delivery. Tokens and permissions can be revoked or invalidated; reconnect when the app reports an authentication failure. Do not assume permanent access.
 
 ## The steps
 
@@ -59,8 +54,7 @@ I need to end up with three things:
 3. A short-lived USER access token with these permissions:
    instagram_basic, instagram_content_publish, pages_show_list, pages_read_engagement
 
-My app exchanges the short-lived token for a long-lived Page token itself, so I only need the
-short-lived one.
+My app performs the supported token exchange and requests the linked Page and Instagram account. Help me verify the selected account and explain any expiry or reconnection requirements.
 
 My setup: an Instagram Professional account (Creator or Business) linked to a Facebook Page.
 
@@ -72,11 +66,11 @@ Do not ask me to paste the App Secret or the token to you — I only need to kno
 ```
 
 That last line matters. **Never paste your App Secret or access token into a chat with anyone**, including
-an AI assistant. They are the keys to posting as you. Kestrel stores them on your own PC and sends them
-only to Meta.
+an AI assistant. They are the keys to posting as you. Enter them only into the app's intended credential fields. Keep them out of screenshots, logs, documentation and support messages.
 
 ## When it is working
 
 Tick **Instagram** under "Where to post". Instagram Reels then go straight from your PC, and Upload-Post
 is only used for whatever other platforms you have ticked. The Publishing tab's status line tells you
 which route each platform is taking.
+
