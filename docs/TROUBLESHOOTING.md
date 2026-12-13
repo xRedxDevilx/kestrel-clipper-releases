@@ -1,7 +1,7 @@
 # Troubleshooting
 
 Most problems fall into one of these. If yours is not here, [open an issue](https://github.com/xRedxDevilx/kestrel-clipper-releases/issues)
-and attach a diagnostics zip — **Settings → Download diagnostics** makes one, with every key and token removed.
+and include the app version, expected result and exact visible error. **Settings → Download diagnostics** creates an archive with credential filtering. Review it before sharing: channel names, paths and operational details may remain. Never post credentials.
 
 ---
 
@@ -14,9 +14,7 @@ The current installer may show **Unknown publisher**. This is a reputation warni
 
 ## Setup says it cannot close the app
 
-Older versions showed *"Setup was unable to automatically close all applications"*. Version 1.3.5 closes the
-running copy itself, so this should not happen again. If it does: right-click the Kestrel icon in the system
-tray (bottom-right, next to the clock), choose **Quit**, then run the installer again.
+Quit Kestrel from its system-tray menu, then retry the official installer. Closing the dashboard can leave the engine running. Quitting stops recording and local scheduled delivery; do it when you are ready to stop those jobs.
 
 ---
 
@@ -32,13 +30,11 @@ running fine and only the window failed to open; if it does not, see the next se
 
 ## Antivirus or the firewall is blocking it
 
-The app is new and unsigned, so some security software stops it talking to the internet. Symptoms: streamers
-never show as live, or the dashboard never loads.
+Check the exact warning and the [Windows installation guide](WINDOWS-INSTALL.md). Verify the official installer and checksum. Do not disable protection or add broad antivirus exclusions. If security software identifies malware, stop and contact support; on a managed PC ask your administrator.
 
-- **Windows Defender Firewall:** when the prompt appears, allow Kestrel Clipper on **private networks**.
-- **Third-party antivirus** (Avast, AVG, Norton, McAfee, Bitdefender): add an exception for
-  `%LOCALAPPDATA%\Kestrel Clipper`.
-- Recording and editing are local. Streaming sites supply the source; cloud AI receives selected frames and transcripts; online voice services receive narration text. Licence/update services handle activation and updates. Publishing uploads clips to the delivery services and platforms you connect.
+A network or status-check error is not proof that every streamer is offline. Check internet access, the visible error and the permissions allowed by your administrator before retrying.
+
+Recording and editing are local. Streaming sites supply the source; enabled cloud AI receives selected frames and transcripts, and online narration services receive text. Connected publishing uploads media.
 
 ---
 
@@ -46,20 +42,22 @@ never show as live, or the dashboard never loads.
 
 Work through these in order.
 
-1. **Is clipping on?** The button at the bottom-left should say **Stop clipping**. If it says Start clipping, it is off.
-2. **Is anyone live?** The **Streamers** page shows a red LIVE badge and *rec* while recording. Nothing live means nothing to clip.
-3. **Has anything happened yet?** It only cuts a clip when chat reacts or the streamer does. A quiet stream makes no clips, by design.
-4. **Is it being too fussy?** **Settings → How picky** sets the score a clip must reach. Lower it to around 55 and more will come through.
-5. **Check the skipped pile.** **Review → AI skipped** shows what it rejected and why. If good moments are in there, the score is set too high.
+1. Confirm the selected channel is live and its status check succeeded. Live status and active recording are separate.
+2. Confirm capture is active on that channel. A newly started recording cannot recover earlier footage.
+3. Wait for enough usable recorded segments, then try **Watch stream → Clip now**. Check the processing result.
+4. Check AI availability, the visible job error, score thresholds and hourly limits. Quiet, repetitive or ineligible footage can be skipped.
+5. Inspect **Review → AI skipped** and **Today**. Lowering a threshold admits weaker candidates; it does not improve quality. Preserve your choices unless you deliberately want to change them.
+
+The baseline clip, live-watch candidate and reel-idea scores are 60; B-roll is 55. Automatic publication has a separate threshold of 85. Saved user settings take precedence.
 
 ---
 
 ## Clips take a long time to make
 
-Editing is the slow part, and on a processor alone it is several minutes per clip.
+Processing time depends on source duration, rendering options, model, hardware and concurrent jobs. Check Activity and the actual job status before repeating a request.
 
-- **NVIDIA card?** **Settings → GPU speed-up** downloads what it needs and makes editing many times faster.
-- **Recording several streams at once** divides the machine between them. Pause the ones you care less about on the Streamers page.
+- Optional NVIDIA components can accelerate supported speech processing. They do not guarantee faster processing for every stage.
+- Reduce concurrent recordings or renders when the PC is overloaded, and inspect free disk space and provider errors.
 
 ---
 
@@ -68,7 +66,7 @@ Editing is the slow part, and on a processor alone it is several minutes per cli
 Recording keeps a rolling buffer per stream, and source footage is kept for 48 hours so clips can be re-edited.
 
 - **Settings → Storage and cleanup** sets how long rejected clips and source footage are kept.
-- Clips you have approved are never deleted automatically.
+- Approved output is protected from the normal rejected-clip cleanup, but source-retention and B-roll cleanup are separate. Back up media you cannot afford to lose.
 
 ---
 
@@ -91,8 +89,9 @@ To make the window's close button quit instead, turn on **Settings → Quit when
 
 ---
 
-## Starting over
+## Reinstalling or starting over
 
-Uninstall from **Settings → Apps** in Windows. Your clips and settings stay in
-`%LOCALAPPDATA%\Kestrel Clipper\data` so a reinstall picks up where you left off. Delete that folder too if you
-want a genuinely clean start.
+A normal reinstall should preserve your clips and settings in `%LOCALAPPDATA%\Kestrel Clipper\data`. Back up important media first. Do not delete this folder as routine troubleshooting: it contains your library, settings and identity-related data. Reinstallation does not reset the evaluation period. Contact support before attempting a destructive reset.
+
+For the current workflow, see [Setup](SETUP.md) and the [manual](MANUAL.md).
+
