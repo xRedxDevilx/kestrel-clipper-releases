@@ -2,16 +2,17 @@
 
 ## Who posts your clips
 
-Kestrel does not post to TikTok, Instagram or YouTube itself. It hands the finished video to a service
-that does. Two are built in.
+Kestrel Clipper 1.5.6 supports connected delivery through Upload-Post, your own webhook receiver, or a configured direct Instagram connection. Keep **Publishing Off** until you have reviewed the clip and deliberately configured its destinations.
 
 | Backend | What you need | Notes |
-|---|---|---|
-| **Upload-Post** (default) | An API key and a profile name from app.upload-post.com | Their **free tier cannot connect TikTok at all.** If TikTok posts fail with "no account configured", that is why, not a bug in Kestrel |
-| **My own tool (webhook)** | One https address | Point it at Postiz, Blotato, n8n, Make, or your own script. Nothing goes to Upload-Post |
+| --- | --- | --- |
+| Upload-Post | A valid API key, profile and connected destination accounts | Service plans, platform access and fees can change; check your current plan. |
+| My own tool (webhook) | An HTTPS receiver address and preferably a shared secret | A tool such as Postiz needs an adapter that accepts Kestrel's multipart request and calls that tool's API. This is not a native Postiz integration. |
+| Direct Instagram | The professional account, linked Facebook Page and Meta credentials required by Kestrel's Advanced connection | See [direct Instagram setup](INSTAGRAM-DIRECT.md). Meta permissions, account status and quotas still apply. |
 
-Instagram can also go straight from your PC through Meta's own API, free, under **Advanced** on the
-Publishing tab. It needs a Meta developer app, so most people should leave it alone.
+## Local scheduling
+
+Choose **Schedule post** on a reviewed clip, select its destinations and a future time, then **Approve and schedule**. Check the displayed local timezone and UTC time. Keep Kestrel running and your PC awake and online; this queue runs on your PC. Publishing Off pauses delivery. Entries more than 15 minutes late need a new time. Check interrupted or uncertain deliveries before retrying.
 
 ## Writing a webhook receiver
 
@@ -26,8 +27,13 @@ Kestrel sends one multipart POST per clip:
 | `<platform>_title` | the caption for each platform asked for |
 | `youtube_description` | only when YouTube is one of the platforms |
 | `X-Kestrel-Secret` (header) | the shared secret, if you set one |
+| `Idempotency-Key` (header) | stable key for the same media filename, bytes and requested platform set |
 
-**Answer 2xx** and every platform asked for counts as posted. That is enough for a shell script.
+**Answer 2xx** and Kestrel can record acceptance by the receiver. Without per-platform receipts, JSON with `success: false`, `ok: false` or an error is rejected even with HTTP 200.
+
+**Receiver accepted is not proof that a social post is publicly live.** Check the receiver and destination account. Older receipts may not distinguish these states.
+
+Store the `Idempotency-Key` with its outcome before acknowledging. If Kestrel retries the same delivery after a lost response, return the saved outcome instead of posting again. A different media filename, bytes or platform set produces a different key. The receiver must implement deduplication; the header alone cannot guarantee exactly-once publication.
 
 **Answer per-platform receipts** and each platform is tracked separately, so a later retry only retries
 what failed:
@@ -61,11 +67,11 @@ Each platform can change its guidelines, and they govern what may be done with t
 
 ## Daily caps
 
-TikTok 15, YouTube 10, Instagram 50 per day. Kestrel stops before the cap rather than letting a post be
-rejected.
+Kestrel's application caps are TikTok 15, YouTube 10 and Instagram 50 deliveries per day. These are not promises of platform quota or acceptance. Service and account limits can be lower. Previously successful destinations are retained when a partial delivery is retried.
 
-## YouTube only gets your own content
+## YouTube eligibility
 
-Raw re-uploads of someone else's stream never go to YouTube, whatever you tick. YouTube treats them as
-reused content and can demonetise the channel. Voice-over reels and clips carrying your own AI
-commentary do go there.
+Kestrel applies an additional YouTube eligibility guard for commentary/voiceover reels. Passing that guard or adding AI narration does not establish ownership, originality, monetisation eligibility or platform acceptance. Use permitted footage, review the complete result and check the platform's current rules.
+
+See the [manual](MANUAL.md#12-publishing) for modes, scheduling and receipts.
+
